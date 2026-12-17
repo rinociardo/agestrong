@@ -1,0 +1,50 @@
+# AgeStrong .gitignore
+# The repo is PUBLIC. Health data, personal details, exports and secrets never go in it.
+# When in doubt, keep a file out and ask.
+
+# --- Personal and health data -------------------------------------------------
+# Anything personal lives in private/ (local only, never committed).
+private/
+# The requirements contain personal health details (see docs/questions.md Q2).
+docs/requirements.md
+# Tests built on real personal numbers (baseline tests, real log rows).
+tests/private/
+# Personal reference documents (the WaterWise habit: the ATBD-style PDFs stay local).
+docs/*.pdf
+docs/*.docx
+
+# --- Exports, backups, imports ------------------------------------------------
+# App exports and backups (JSON, CSV, printed sheets) contain the training log.
+agestrong-*.json
+agestrong-*.csv
+agestrong-*.sql
+*.export.json
+exports/
+backups/
+# Spreadsheet exports (the Workout log). Synthetic test fixtures are the only
+# CSV allowed, and only under tests/fixtures/.
+*.csv
+!tests/fixtures/*.csv
+*.xlsx
+*.ods
+
+# --- Secrets ------------------------------------------------------------------
+.env
+.env.*
+.dev.vars
+.dev.vars.*
+*.pem
+*.key
+*secret*
+*token*
+# Wrangler's local state (local D1 copies hold real data once synced).
+.wrangler/
+worker/.wrangler/
+
+# --- Tooling and OS -----------------------------------------------------------
+node_modules/
+.DS_Store
+*.log
+*.swp
+.vscode/
+.idea/
