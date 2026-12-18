@@ -1,0 +1,158 @@
+{
+  "version": "2026-12-17.1",
+  "$comment": "Stick figures, start and end of each move, in a 120 × 108 box (x 0–120, y -8–100), ground at y = 96. head: centre of the head; lines: black polylines [x1,y1,x2,y2,…]; props: grey polylines (chair, step, wall, counter); weights: blue blocks at [x,y]; bands: blue lines [x1,y1,x2,y2]; balls: [x,y,r]; mark: a red cross at [x,y] (a 'not like this' picture); ground: false for a view from above.",
+  "poses": {
+    "cat-cow": {
+      "startCaption": "Cow: back dips, head up",
+      "endCaption": "Cat: back rounds up",
+      "start": { "head": [93, 59], "lines": [[14,96, 42,96, 42,68, 63,74, 84,68, 84,96]] },
+      "end":   { "head": [89, 78], "lines": [[14,96, 42,96, 42,69, 63,57, 84,69, 84,96]] }
+    },
+    "hip-hinge": {
+      "startCaption": "Tall, hands on hips",
+      "endCaption": "Hips back, back flat",
+      "start": { "head": [59, 13], "lines": [[59,20, 59,96], [59,26, 52,39, 59,54]] },
+      "end":   { "head": [86, 25], "lines": [[53,96, 56,76, 49,55, 79,32], [77,34, 64,46, 51,54]] }
+    },
+    "lateral-band-walk": {
+      "startCaption": "Band at ankles, knees soft",
+      "endCaption": "Step sideways, knees out",
+      "start": { "head": [60, 17], "lines": [[60,24, 60,58], [60,28, 51,44, 50,55], [60,28, 69,44, 70,55], [60,58, 55,77, 52,96], [60,58, 65,77, 68,96]], "bands": [[51,90, 69,90]] },
+      "end":   { "head": [60, 17], "lines": [[60,24, 60,58], [60,28, 51,44, 50,55], [60,28, 69,44, 70,55], [60,58, 46,78, 38,96], [60,58, 74,78, 82,96]], "bands": [[40,90, 80,90]] }
+    },
+    "pull-apart": {
+      "startCaption": "Arms straight in front",
+      "endCaption": "Pull hands wide apart",
+      "start": { "head": [60, 17], "lines": [[60,24, 60,58], [50,31, 60,26, 70,31], [60,58, 56,77, 55,96], [60,58, 64,77, 65,96]], "bands": [[51,30, 69,30]] },
+      "end":   { "head": [60, 17], "lines": [[60,24, 60,58], [16,30, 60,26, 104,30], [60,58, 56,77, 55,96], [60,58, 64,77, 65,96]], "bands": [[20,29, 100,29]] }
+    },
+
+    "fast-sit-to-stand": {
+      "startCaption": "Seated, arms crossed",
+      "endCaption": "Stand up fast",
+      "start": { "head": [47, 31], "lines": [[45,38, 43,72, 70,72, 71,96], [45,42, 56,46, 48,52]], "props": [[27,46, 27,96], [27,74, 56,74, 56,96]] },
+      "end":   { "head": [64, 13], "lines": [[64,20, 64,55, 70,96], [64,24, 71,29, 64,33]], "props": [[27,46, 27,96], [27,74, 56,74, 56,96]] }
+    },
+    "split-squat": {
+      "startCaption": "Long step, stand tall",
+      "endCaption": "Lower, front knee 90°",
+      "start": { "head": [57, 11], "lines": [[57,18, 57,52], [35,96, 57,52, 73,74, 80,96]], "weights": [[57,51]] },
+      "end":   { "head": [64, 28], "lines": [[64,35, 64,68], [42,96, 59,92, 64,68, 87,70, 87,96]], "weights": [[64,66]] }
+    },
+    "one-arm-row": {
+      "startCaption": "Arm hangs, back flat",
+      "endCaption": "Pull elbow to hip",
+      "start": { "head": [83, 52], "lines": [[33,96, 41,55], [41,55, 50,79, 54,96], [41,55, 76,58], [76,58, 76,82], [76,58, 85,74]], "weights": [[76,84]], "props": [[70,96, 70,74, 100,74, 100,96]] },
+      "end":   { "head": [83, 52], "lines": [[33,96, 41,55], [41,55, 50,79, 54,96], [41,55, 76,58], [76,58, 63,50, 63,63], [76,58, 85,74]], "weights": [[63,65]], "props": [[70,96, 70,74, 100,74, 100,96]] }
+    },
+    "romanian-deadlift": {
+      "startCaption": "Stand tall",
+      "endCaption": "Hips back, back flat",
+      "start": { "head": [60, 13], "lines": [[60,20, 60,96]], "weights": [[60,52]] },
+      "end":   { "head": [87, 23], "lines": [[53,96, 55,75, 49,48, 79,30], [79,32, 79,74]], "weights": [[79,76]] }
+    },
+    "standing-chest-press": {
+      "startCaption": "Hands at chest",
+      "endCaption": "Press forward",
+      "start": { "head": [59, 13], "lines": [[59,20, 59,54], [59,54, 52,75, 48,96], [59,54, 66,75, 70,96], [59,28, 50,33, 59,36]], "bands": [[10,30, 51,33]], "props": [[10,2, 10,96]] },
+      "end":   { "head": [59, 13], "lines": [[59,20, 59,54], [59,54, 52,75, 48,96], [59,54, 66,75, 70,96], [59,26, 76,28, 94,29]], "bands": [[10,29, 92,29]], "props": [[10,2, 10,96]] }
+    },
+    "glute-bridge": {
+      "startCaption": "On back, knees bent",
+      "endCaption": "Lift hips, hold 2 s",
+      "start": { "head": [19, 86], "lines": [[26,91, 63,91, 80,73, 90,96]], "weights": [[60,87]], "bands": [[76,71, 85,74]] },
+      "end":   { "head": [21, 86], "lines": [[28,91, 63,72, 82,73, 90,96]], "weights": [[62,68]], "bands": [[78,70, 87,73]] }
+    },
+    "farmers-carry": {
+      "startCaption": "Tall, weights at sides",
+      "endCaption": "Walk slowly 30–40 m",
+      "start": { "head": [59, 13], "lines": [[59,20, 59,96], [59,24, 60,57]], "weights": [[60,58]] },
+      "end":   { "head": [59, 13], "lines": [[59,20, 59,58], [59,58, 53,76, 49,96], [59,58, 65,76, 69,96], [59,24, 61,57]], "weights": [[61,58]] }
+    },
+    "ball-dead-bug": {
+      "startCaption": "Squeeze the ball",
+      "endCaption": "Reach opposite arm, leg",
+      "start": { "head": [19, 86], "lines": [[26,90, 62,90, 62,70, 80,70], [26,90, 45,63]], "balls": [[54,62, 8.5]] },
+      "end":   { "head": [21, 86], "lines": [[28,90, 62,90, 62,70, 80,70], [28,90, 47,63], [28,90, 14,68], [62,90, 86,89, 110,86]], "balls": [[56,62, 8.5]] }
+    },
+    "side-plank-knees": {
+      "startCaption": "On side, forearm down",
+      "endCaption": "Lift hips, hold 20–30 s",
+      "start": { "head": [22, 71], "lines": [[46,96, 30,96, 30,78, 70,94, 94,96, 85,83], [30,78, 48,76, 58,84]] },
+      "end":   { "head": [22, 71], "lines": [[46,96, 30,96, 30,78, 94,96, 85,83], [30,78, 48,76, 58,82]] }
+    },
+    "single-leg-stance": {
+      "startCaption": "Next to a counter",
+      "endCaption": "Lift one foot, 30 s",
+      "start": { "head": [59, 13], "lines": [[59,20, 59,58], [59,24, 80,38, 90,48], [59,24, 53,38, 55,48], [59,58, 56,77, 56,96], [59,58, 62,77, 63,96]], "props": [[90,96, 90,48, 113,48, 113,96]] },
+      "end":   { "head": [59, 13], "lines": [[59,20, 59,58], [59,24, 80,38, 90,48], [59,24, 53,38, 55,48], [59,58, 56,77, 56,96], [59,58, 64,76, 62,86]], "props": [[90,96, 90,48, 113,48, 113,96]] }
+    },
+
+    "fast-step-up": {
+      "startCaption": "One foot on the step",
+      "endCaption": "Drive up fast",
+      "start": { "head": [48, 11], "lines": [[48,18, 48,53], [48,53, 44,96], [48,53, 67,65, 76,85], [49,22, 51,46]], "props": [[70,96, 70,85, 112,85, 112,96]] },
+      "end":   { "head": [82, 5], "lines": [[82,12, 82,46], [82,46, 84,85], [82,46, 80,62, 74,78], [82,15, 83,38]], "props": [[70,96, 70,85, 112,85, 112,96]] }
+    },
+    "goblet-box-squat": {
+      "startCaption": "Weight at chest",
+      "endCaption": "Touch chair, then stand",
+      "start": { "head": [63, 13], "lines": [[63,20, 63,56, 66,96], [63,24, 68,30, 70,31]], "weights": [[71,30]], "props": [[21,45, 21,96], [21,74, 49,74, 49,96]] },
+      "end":   { "head": [65, 32], "lines": [[61,40, 46,70, 70,72, 69,96], [61,44, 70,48]], "weights": [[72,47]], "props": [[21,45, 21,96], [21,74, 49,74, 49,96]] }
+    },
+    "half-kneeling-pulldown": {
+      "startCaption": "Kneel, arms reach up",
+      "endCaption": "Elbows down to ribs",
+      "start": { "head": [53, 25], "lines": [[53,32, 50,66], [50,66, 44,94, 23,96], [50,66, 71,67, 71,96], [53,34, 72,22, 86,13]], "bands": [[86,13, 110,5]], "props": [[110,2, 110,96]] },
+      "end":   { "head": [53, 25], "lines": [[53,32, 50,66], [50,66, 44,94, 23,96], [50,66, 71,67, 71,96], [52,34, 57,54, 66,42]], "bands": [[66,42, 110,5]], "props": [[110,2, 110,96]] }
+    },
+    "ball-hamstring-curl": {
+      "startCaption": "Hips up, legs straight",
+      "endCaption": "Roll ball in, hips up",
+      "start": { "head": [19, 87], "lines": [[27,90, 57,83, 99,79], [27,91, 55,94]], "balls": [[101,87, 9]] },
+      "end":   { "head": [19, 87], "lines": [[27,90, 64,80, 80,66, 86,79], [27,91, 55,94]], "balls": [[86,87, 9]] }
+    },
+    "seated-shoulder-press": {
+      "startCaption": "Weights at shoulders",
+      "endCaption": "Press overhead",
+      "start": { "head": [43, 31], "lines": [[43,38, 43,72, 71,72, 71,96], [43,41, 55,52, 56,42]], "weights": [[57,40]], "props": [[35,45, 35,96], [35,73, 63,73, 63,96]] },
+      "end":   { "head": [43, 31], "lines": [[43,38, 43,72, 71,72, 71,96], [44,41, 53,28, 55,13]], "weights": [[55,10]], "props": [[35,45, 35,96], [35,73, 63,73, 63,96]] }
+    },
+    "single-leg-calf-raise": {
+      "startCaption": "Heel below the step",
+      "endCaption": "Rise onto the toes",
+      "start": { "head": [63, 14], "lines": [[63,21, 65,62], [65,62, 66,93, 73,87], [65,62, 62,80, 56,84], [63,26, 76,34, 93,36], [63,26, 68,54]], "weights": [[69,57]], "props": [[93,88, 93,26], [69,96, 69,88, 113,88, 113,96]] },
+      "end":   { "head": [66, 6], "lines": [[66,13, 68,56], [68,56, 67,84, 74,88], [68,56, 64,72, 58,76], [66,18, 80,24, 93,26], [66,18, 70,46]], "weights": [[71,49]], "props": [[93,88, 93,26], [69,96, 69,88, 113,88, 113,96]] }
+    },
+    "pallof-press": {
+      "startCaption": "Seen from above: hands at chest",
+      "endCaption": "Press out, do not twist",
+      "start": { "ground": false, "head": [59, 60], "lines": [[44,60, 74,60], [44,60, 52,72, 59,74, 66,72, 74,60]], "bands": [[10,66, 58,73]], "props": [[10,16, 10,96]] },
+      "end":   { "ground": false, "head": [59, 60], "lines": [[44,60, 74,60], [44,60, 59,90, 74,60]], "bands": [[10,66, 59,89]], "props": [[10,16, 10,96]] }
+    },
+    "suitcase-carry": {
+      "startCaption": "Upright, weight at side",
+      "endCaption": "Not like this: leaning",
+      "start": { "head": [60, 13], "lines": [[60,20, 60,58], [60,24, 52,38, 50,50], [60,24, 66,38, 67,52], [60,58, 56,77, 55,96], [60,58, 64,77, 65,96]], "weights": [[68,53]] },
+      "end":   { "head": [68, 14], "lines": [[67,21, 60,58], [67,25, 72,40, 72,52], [67,25, 58,38, 54,48], [60,58, 56,77, 55,96], [60,58, 64,77, 65,96]], "weights": [[73,54]], "mark": [98, 22] }
+    },
+    "bird-dog": {
+      "startCaption": "On hands and knees",
+      "endCaption": "Opposite arm and leg out",
+      "start": { "head": [95, 57], "lines": [[14,96, 41,96, 41,67, 84,67, 84,96]] },
+      "end":   { "head": [95, 57], "lines": [[7,64, 42,67, 84,67, 111,60], [42,67, 42,96, 14,96], [84,67, 84,96]] }
+    },
+    "modified-curl-up": {
+      "startCaption": "One knee bent",
+      "endCaption": "Lift head and shoulders",
+      "start": { "head": [19, 87], "lines": [[25,90, 110,93], [66,91, 80,72, 90,94]] },
+      "end":   { "head": [22, 79], "lines": [[28,84, 40,90, 110,93], [66,91, 80,72, 90,94]] }
+    },
+    "heel-to-toe-walk": {
+      "startCaption": "Heel touches toe",
+      "endCaption": "Next step, same line",
+      "start": { "head": [60, 13], "lines": [[60,20, 60,58], [60,24, 51,38, 54,47], [60,24, 69,38, 72,47], [60,58, 55,94, 62,95], [60,58, 65,94, 76,96]] },
+      "end":   { "head": [60, 13], "lines": [[60,20, 60,58], [60,24, 51,38, 54,47], [60,24, 69,38, 72,47], [60,58, 55,77, 56,96, 64,96], [60,58, 66,77, 71,96, 79,96]] }
+    }
+  }
+}
