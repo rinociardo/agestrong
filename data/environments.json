@@ -1,0 +1,9 @@
+{
+  "version": "2026-12-17.1",
+  "$comment": "Where training happens (FR-14). homeItems are assumed in every environment, since any house has them; an environment's own equipment is in equipment.json. Rino can add, rename and edit environments in the app.",
+  "homeItems": ["chair", "step", "counter", "wall", "floor"],
+  "items": [
+    { "id": "env.delaware", "name": "Delaware basement", "isDefault": true },
+    { "id": "env.italy", "name": "Italy", "isDefault": false, "note": "No equipment: bodyweight, a chair, stairs, a counter and a wall." }
+  ]
+}

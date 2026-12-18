@@ -1,0 +1,32 @@
+{
+  "version": "2026-12-17.1",
+  "$comment": "Equipment, each item in one environment. kind decides what an exercise can use; order ranks items of the same kind from easiest to hardest (ladders move along it). Pairs of dumbbells have count 2.",
+  "items": [
+    { "id": "eq.db-10", "name": "Dumbbells 10 lb", "environmentId": "env.delaware", "kind": "dumbbell", "count": 2, "resistance": { "lb": 10 }, "order": 1 },
+    { "id": "eq.db-15", "name": "Dumbbells 15 lb", "environmentId": "env.delaware", "kind": "dumbbell", "count": 2, "resistance": { "lb": 15 }, "order": 2 },
+    { "id": "eq.db-30", "name": "Dumbbells 30 lb", "environmentId": "env.delaware", "kind": "dumbbell", "count": 2, "resistance": { "lb": 30 }, "order": 3 },
+
+    { "id": "eq.band-light", "name": "Vergali loop band, light", "environmentId": "env.delaware", "kind": "band", "resistance": { "label": "Light", "minLb": 14, "maxLb": 25 }, "order": 1 },
+    { "id": "eq.band-strong", "name": "Vergali loop band, strong", "environmentId": "env.delaware", "kind": "band", "resistance": { "label": "Strong", "minLb": 35, "maxLb": 45 }, "order": 2 },
+
+    { "id": "eq.loop-1", "name": "Synergee loop, 1 dot", "environmentId": "env.delaware", "kind": "loopBand", "resistance": { "label": "1 dot" }, "order": 1 },
+    { "id": "eq.loop-2", "name": "Synergee loop, 2 dots", "environmentId": "env.delaware", "kind": "loopBand", "resistance": { "label": "2 dots" }, "order": 2 },
+    { "id": "eq.loop-3", "name": "Synergee loop, 3 dots", "environmentId": "env.delaware", "kind": "loopBand", "resistance": { "label": "3 dots" }, "order": 3 },
+    { "id": "eq.loop-4", "name": "Synergee loop, 4 dots", "environmentId": "env.delaware", "kind": "loopBand", "resistance": { "label": "4 dots" }, "order": 4 },
+    { "id": "eq.loop-5", "name": "Synergee loop, 5 dots", "environmentId": "env.delaware", "kind": "loopBand", "resistance": { "label": "5 dots" }, "order": 5 },
+
+    { "id": "eq.cord-10", "name": "Cord 10 lb", "environmentId": "env.delaware", "kind": "cord", "resistance": { "lb": 10 }, "order": 1 },
+    { "id": "eq.cord-20", "name": "Cord 20 lb", "environmentId": "env.delaware", "kind": "cord", "resistance": { "lb": 20 }, "order": 2 },
+    { "id": "eq.cord-30", "name": "Cord 30 lb", "environmentId": "env.delaware", "kind": "cord", "resistance": { "lb": 30 }, "order": 3 },
+    { "id": "eq.cord-40", "name": "Cord 40 lb", "environmentId": "env.delaware", "kind": "cord", "resistance": { "lb": 40 }, "order": 4 },
+    { "id": "eq.cord-50", "name": "Cord 50 lb", "environmentId": "env.delaware", "kind": "cord", "resistance": { "lb": 50 }, "order": 5 },
+
+    { "id": "eq.mat", "name": "Mat", "environmentId": "env.delaware", "kind": "mat" },
+    { "id": "eq.ball-65", "name": "Stability ball 65 cm", "environmentId": "env.delaware", "kind": "ball" },
+    { "id": "eq.chair-18", "name": "Chair, 18 in seat", "environmentId": "env.delaware", "kind": "chair" },
+    { "id": "eq.step", "name": "Stair step", "environmentId": "env.delaware", "kind": "step" },
+    { "id": "eq.counter", "name": "Counter", "environmentId": "env.delaware", "kind": "counter" },
+    { "id": "eq.dynamometer", "name": "Grip dynamometer (Camry EH101)", "environmentId": "env.delaware", "kind": "dynamometer" },
+    { "id": "eq.luggage-scale", "name": "Luggage scale", "environmentId": "env.delaware", "kind": "scale" }
+  ]
+}
