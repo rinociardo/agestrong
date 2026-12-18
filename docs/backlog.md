@@ -21,6 +21,17 @@ as CSV matching the Workout log spreadsheet columns. Logging a set takes at most
 
 **Blocked by:** nothing; Q1–Q3 were answered on 17 Dec 2026.
 
+**Status (17 Dec 2026, checkpoint 1):**
+- Built and tested by Claude (52 unit tests pass; checked in a headless browser,
+  offline): P1-01, P1-03, P1-04, P1-05, P1-06, P1-07, P1-08.
+- Code written and run end to end in a headless browser (a full Session A
+  offline, resumed mid-session), waiting for checkpoints 2 and 3 on the iPhone:
+  P1-09 to P1-20.
+- Not started: P1-02 (Cloudflare Pages, steps at checkpoint 3), P1-21
+  (acceptance), P1-22 (after acceptance).
+- Waiting for Rino's check on the iPhone: install, offline start, library
+  pictures, Delaware/Italy switch.
+
 | # | Item | Implements | Size | Acceptance check |
 |---|---|---|---|---|
 | P1-01 | **App shell and PWA.** `index.html`, `styles.css` (large text, high contrast, 48 px targets, portrait), manifest, icons, cache-first `sw.js` with an "update ready" banner, `package.json` scripts, README. | NFR-1, NFR-2, NFR-9 | M | Installs to the iPad and iPhone home screen. With Wi-Fi off, it opens to Today in under 2 s. Banner appears after a new deploy, never during a session. |

@@ -612,3 +612,37 @@ rendered `figures/<exercise-id>-start.svg` and `-end.svg`.
 
 The card shows start and end side by side, and an exercise without pictures
 shows its name and cues only (never an error).
+
+## 10. Phase 1 implementation defaults (17 Dec 2026)
+
+Small choices made while building Phase 1, as allowed by the brief. Each can be
+changed on request.
+
+- **Pictures:** poses are stored as polylines (points in a 120 × 108 box) in
+  `data/poses.json` and drawn inline by `js/figure.js`, not as joint angles and not
+  as separate SVG files. Weights and bands are separate layers, hidden when an
+  exercise is done with bodyweight.
+- **Equipment:** the cords are assumed to be 10, 20, 30, 40 and 50 lb. Correct
+  them in Environments if they differ.
+- **Italy (no equipment):** five alternatives with household loads were added for
+  Rino to review: bag row, bag carry, wall slide, bottle press, single-leg bridge.
+- **Per-side exercises** log one value meaning "each side". Holds on both sides log
+  the lower of the two.
+- **Rest times:** from the paper plan where given; otherwise 30 s for core and
+  20 s for balance.
+- **Alternation:** a session counts as done once it has at least one logged set,
+  even if it ended early. A session with no sets is removed.
+- **Pre-fill:** the value and load logged last time for that exercise; otherwise
+  the bottom of the target range and the start load.
+- **Logging:** "Done" logs a set in one tap. On the rating card, tapping a
+  difficulty saves the result; pain (default "no pain") and the note are optional.
+  Hold timers log automatically when they end. The rhythm player is optional.
+- **CSV export:** one row per exercise per session. "Load (lb)" is the weight of
+  one dumbbell or cord. "Band / cord / variant" holds pair/single, the band or
+  cord name, "Bodyweight", or "instead of …". Sets beyond the third, the unit
+  for seconds and metres, and the note go in "Notes". File has a BOM and CRLF
+  line ends so spreadsheet apps read it as UTF-8.
+- **Ladder editing** in the library editor is left for Phase 2, when progression
+  uses it.
+- **Local test serving:** `npm run serve` binds 127.0.0.1:8080; `tailscale serve`
+  publishes it over HTTPS on the tailnet only.
