@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "poses.schema.json",
+  "title": "AgeStrong stick figures (data/poses.json)",
+  "type": "object",
+  "required": ["version", "poses"],
+  "additionalProperties": false,
+  "properties": {
+    "version": { "type": "string" },
+    "$comment": { "type": "string" },
+    "poses": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object", "required": ["start", "end"], "additionalProperties": false,
+        "properties": {
+          "startCaption": { "type": "string" }, "endCaption": { "type": "string" },
+          "start": { "$ref": "#/$defs/figure" }, "end": { "$ref": "#/$defs/figure" }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "pt": { "type": "array", "minItems": 2, "maxItems": 2, "items": { "type": "number", "minimum": -8, "maximum": 120 } },
+    "polyline": { "type": "array", "minItems": 4, "items": { "type": "number", "minimum": -8, "maximum": 120 } },
+    "figure": {
+      "type": "object", "additionalProperties": false,
+      "properties": {
+        "ground": { "type": "boolean" },
+        "head": { "$ref": "#/$defs/pt" },
+        "lines": { "type": "array", "items": { "$ref": "#/$defs/polyline" } },
+        "props": { "type": "array", "items": { "$ref": "#/$defs/polyline" } },
+        "bands": { "type": "array", "items": { "$ref": "#/$defs/polyline" } },
+        "weights": { "type": "array", "items": { "$ref": "#/$defs/pt" } },
+        "balls": { "type": "array", "items": { "type": "array", "minItems": 3, "maxItems": 3, "items": { "type": "number" } } },
+        "mark": { "$ref": "#/$defs/pt" }
+      }
+    }
+  }
+}

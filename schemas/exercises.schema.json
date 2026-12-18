@@ -1,0 +1,86 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "exercises.schema.json",
+  "title": "AgeStrong exercise library (data/exercises.json)",
+  "type": "object",
+  "required": ["version", "items"],
+  "additionalProperties": false,
+  "properties": {
+    "version": { "type": "string" },
+    "$comment": { "type": "string" },
+    "items": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/exercise" } }
+  },
+  "$defs": {
+    "id": { "type": "string", "pattern": "^ex\\.[a-z0-9-]+$|^[0-9a-f-]{36}$" },
+    "level": { "enum": ["none", "low", "medium", "high"] },
+    "kind": { "enum": ["dumbbell", "band", "loopBand", "cord", "mat", "ball", "chair", "step", "counter", "wall", "floor", "dynamometer", "scale"] },
+    "phase": {
+      "type": "object", "required": ["cue", "sec"], "additionalProperties": false,
+      "properties": { "cue": { "type": "string", "minLength": 1 }, "sec": { "type": "number", "minimum": 0.5, "maximum": 30 }, "fast": { "type": "boolean" } }
+    },
+    "exercise": {
+      "type": "object",
+      "required": ["id", "name", "sessionTags", "block", "pattern", "muscles", "needs", "load", "kneeLoad", "spineLoad", "tags", "target", "tempo", "cues", "alternatives"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "name": { "type": "string", "minLength": 1 },
+        "sessionTags": { "type": "array", "minItems": 1, "items": { "enum": ["A", "B", "warmup", "light", "alt", "any"] } },
+        "block": { "enum": ["warmup", "power", "strength", "core", "balance", "mobility"] },
+        "pattern": { "enum": ["squat", "hinge", "lunge", "push", "pull", "carry", "core", "balance", "power", "mobility"] },
+        "muscles": { "type": "array", "items": { "type": "string" } },
+        "needs": { "type": "array", "items": { "$ref": "#/$defs/kind" }, "uniqueItems": true },
+        "load": {
+          "anyOf": [
+            { "type": "null" },
+            {
+              "type": "object", "required": ["kinds", "count", "start"], "additionalProperties": false,
+              "properties": {
+                "kinds": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/kind" } },
+                "count": { "type": "integer", "minimum": 1, "maximum": 2 },
+                "start": { "type": ["string", "null"] },
+                "also": { "type": "array", "items": { "type": "string" } },
+                "bodyweightOk": { "type": "boolean" },
+                "bodyweightNote": { "type": "string" }
+              }
+            }
+          ]
+        },
+        "kneeLoad": { "$ref": "#/$defs/level" },
+        "spineLoad": { "$ref": "#/$defs/level" },
+        "tags": { "type": "array", "items": { "type": "string" }, "uniqueItems": true },
+        "target": {
+          "type": "object", "required": ["sets", "measure", "min", "max"], "additionalProperties": false,
+          "properties": {
+            "sets": { "type": "integer", "minimum": 1, "maximum": 6 },
+            "measure": { "enum": ["reps", "seconds", "metres", "steps"] },
+            "min": { "type": "number", "minimum": 1 },
+            "max": { "type": "number", "minimum": 1 },
+            "perSide": { "type": "boolean" },
+            "holdSec": { "type": "number", "minimum": 1 }
+          }
+        },
+        "tempo": { "anyOf": [ { "type": "null" }, { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/phase" } } ] },
+        "cues": { "type": "array", "minItems": 1, "maxItems": 4, "items": { "type": "string" } },
+        "safetyNote": { "type": "string" },
+        "pictures": {
+          "type": "object", "required": ["pose"], "additionalProperties": false,
+          "properties": { "pose": { "type": "string" }, "hideLoad": { "type": "boolean" } }
+        },
+        "ladder": {
+          "type": "array",
+          "items": {
+            "type": "object", "required": ["label"], "additionalProperties": false,
+            "properties": {
+              "label": { "type": "string" }, "equipmentId": { "type": "string" }, "exerciseId": { "type": "string" },
+              "tempoDown": { "type": "number" }, "sets": { "type": "integer" }
+            }
+          }
+        },
+        "nextStep": { "type": "string" },
+        "alternatives": { "type": "array", "items": { "$ref": "#/$defs/id" }, "uniqueItems": true },
+        "source": { "type": "string" }
+      }
+    }
+  }
+}

@@ -1,0 +1,437 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "records.schema.json",
+  "title": "AgeStrong stored records and the JSON export",
+  "$comment": "Every synced record carries the sync fields (architecture §4.1). Phase 1 types are described in full; later types only need the sync fields until their phase.",
+  "type": "object",
+  "required": [
+    "app",
+    "format",
+    "exportedAt",
+    "records"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "app": {
+      "const": "agestrong"
+    },
+    "format": {
+      "const": 1
+    },
+    "exportedAt": {
+      "type": "string"
+    },
+    "deviceId": {
+      "type": "string"
+    },
+    "appVersion": {
+      "type": "string"
+    },
+    "records": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/record"
+      }
+    }
+  },
+  "$defs": {
+    "stamp": {
+      "type": "string",
+      "pattern": "^\\d{13}-\\d{4}-[0-9a-f]{32}$"
+    },
+    "sync": {
+      "type": "object",
+      "required": [
+        "id",
+        "type",
+        "createdAt",
+        "updatedAt",
+        "deleted",
+        "deviceId",
+        "profileId",
+        "v"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "type": {
+          "enum": [
+            "exercise",
+            "equipment",
+            "environment",
+            "session",
+            "setLog",
+            "exerciseResult",
+            "checkIn",
+            "activity",
+            "bodyMeasurement",
+            "testResult",
+            "profile"
+          ]
+        },
+        "createdAt": {
+          "type": "string"
+        },
+        "updatedAt": {
+          "$ref": "#/$defs/stamp"
+        },
+        "deleted": {
+          "type": "boolean"
+        },
+        "deviceId": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{32}$"
+        },
+        "profileId": {
+          "type": "string"
+        },
+        "v": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "reason": {
+      "type": "object",
+      "required": [
+        "ruleId",
+        "text"
+      ],
+      "properties": {
+        "ruleId": {
+          "type": "string"
+        },
+        "textKey": {
+          "type": "string"
+        },
+        "params": {
+          "type": "object"
+        },
+        "text": {
+          "type": "string"
+        },
+        "rulesVersion": {
+          "type": "string"
+        }
+      }
+    },
+    "load": {
+      "type": "object",
+      "required": [
+        "equipmentId"
+      ],
+      "properties": {
+        "equipmentId": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "lb": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "count": {
+          "type": "integer"
+        },
+        "label": {
+          "type": "string"
+        },
+        "none": {
+          "type": "boolean"
+        },
+        "also": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "record": {
+      "$comment": "Every record has the sync fields; js/data/import.js also checks session, setLog and exerciseResult against their own definitions below.",
+      "$ref": "#/$defs/sync"
+    },
+    "session": {
+      "type": "object",
+      "required": [
+        "id",
+        "type",
+        "createdAt",
+        "updatedAt",
+        "deleted",
+        "deviceId",
+        "profileId",
+        "v",
+        "localDate",
+        "tz",
+        "sessionType",
+        "environmentId",
+        "planned",
+        "status"
+      ],
+      "properties": {
+        "type": {
+          "const": "session"
+        },
+        "id": {
+          "type": "string"
+        },
+        "createdAt": {
+          "type": "string"
+        },
+        "updatedAt": {
+          "$ref": "#/$defs/stamp"
+        },
+        "deleted": {
+          "type": "boolean"
+        },
+        "deviceId": {
+          "type": "string"
+        },
+        "profileId": {
+          "type": "string"
+        },
+        "v": {
+          "type": "integer"
+        },
+        "localDate": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "tz": {
+          "type": "string"
+        },
+        "sessionType": {
+          "enum": [
+            "A",
+            "B",
+            "light"
+          ]
+        },
+        "environmentId": {
+          "type": "string"
+        },
+        "checkInId": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "planned": {
+          "type": "array"
+        },
+        "warmupDone": {
+          "type": "array"
+        },
+        "status": {
+          "enum": [
+            "inProgress",
+            "completed",
+            "ended",
+            "stopped"
+          ]
+        },
+        "startedAt": {
+          "type": "string"
+        },
+        "endedAt": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "durationMin": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "stopReason": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "rulesVersion": {
+          "type": "string"
+        },
+        "warmup": {
+          "type": "array"
+        }
+      }
+    },
+    "setLog": {
+      "type": "object",
+      "required": [
+        "id",
+        "type",
+        "createdAt",
+        "updatedAt",
+        "deleted",
+        "deviceId",
+        "profileId",
+        "v",
+        "sessionId",
+        "exerciseId",
+        "setNo",
+        "measure",
+        "value",
+        "load",
+        "at",
+        "planIndex"
+      ],
+      "properties": {
+        "type": {
+          "const": "setLog"
+        },
+        "id": {
+          "type": "string"
+        },
+        "createdAt": {
+          "type": "string"
+        },
+        "updatedAt": {
+          "$ref": "#/$defs/stamp"
+        },
+        "deleted": {
+          "type": "boolean"
+        },
+        "deviceId": {
+          "type": "string"
+        },
+        "profileId": {
+          "type": "string"
+        },
+        "v": {
+          "type": "integer"
+        },
+        "sessionId": {
+          "type": "string"
+        },
+        "exerciseId": {
+          "type": "string"
+        },
+        "setNo": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "measure": {
+          "enum": [
+            "reps",
+            "seconds",
+            "metres",
+            "steps"
+          ]
+        },
+        "value": {
+          "type": "number",
+          "minimum": 0
+        },
+        "load": {
+          "$ref": "#/$defs/load"
+        },
+        "tempo": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "at": {
+          "type": "string"
+        },
+        "planIndex": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "exerciseResult": {
+      "type": "object",
+      "required": [
+        "id",
+        "type",
+        "createdAt",
+        "updatedAt",
+        "deleted",
+        "deviceId",
+        "profileId",
+        "v",
+        "sessionId",
+        "exerciseId",
+        "difficulty",
+        "pain",
+        "rule",
+        "planIndex"
+      ],
+      "properties": {
+        "type": {
+          "const": "exerciseResult"
+        },
+        "id": {
+          "type": "string"
+        },
+        "createdAt": {
+          "type": "string"
+        },
+        "updatedAt": {
+          "$ref": "#/$defs/stamp"
+        },
+        "deleted": {
+          "type": "boolean"
+        },
+        "deviceId": {
+          "type": "string"
+        },
+        "profileId": {
+          "type": "string"
+        },
+        "v": {
+          "type": "integer"
+        },
+        "sessionId": {
+          "type": "string"
+        },
+        "exerciseId": {
+          "type": "string"
+        },
+        "difficulty": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1,
+          "maximum": 5
+        },
+        "pain": {
+          "enum": [
+            "no",
+            "knee",
+            "back",
+            "other"
+          ]
+        },
+        "note": {
+          "type": "string"
+        },
+        "nextTarget": {
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "rule": {
+          "$ref": "#/$defs/reason"
+        },
+        "planIndex": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    }
+  }
+}
