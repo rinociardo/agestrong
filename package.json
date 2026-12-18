@@ -1,0 +1,11 @@
+{
+  "name": "agestrong",
+  "version": "0.1.0",
+  "type": "module",
+  "private": true,
+  "description": "Anti-sarcopenia training PWA. No build step: files are served as-is. package.json only runs tests and the local server.",
+  "scripts": {
+    "test": "node tests/run.js",
+    "serve": "python3 -m http.server 8080 --bind 127.0.0.1"
+  }
+}
