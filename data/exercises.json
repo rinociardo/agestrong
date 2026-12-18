@@ -1,0 +1,2375 @@
+{
+ "version": "2026-12-17.1",
+ "$comment": "Exercise library (FR-15), seeded from the Training Plan and its Exercises table (FR-16). sessionTags: A, B, warmup, alt (alternatives). needs: kinds of equipment or home items that must be present. load: what can add resistance (kinds), how many (count), the start item (null = bodyweight), items always used with it (also), and whether the move works without it (bodyweightOk). tempo: the spoken rhythm, phase by phase (FR-20). ladder: the steps up, in order (used by Phase 2).",
+ "items": [
+  {
+   "id": "ex.march",
+   "name": "March in place",
+   "sessionTags": [
+    "warmup"
+   ],
+   "block": "warmup",
+   "pattern": "mobility",
+   "muscles": [
+    "hips",
+    "calves"
+   ],
+   "needs": [],
+   "load": null,
+   "kneeLoad": "none",
+   "spineLoad": "none",
+   "tags": [],
+   "target": {
+    "sets": 1,
+    "measure": "seconds",
+    "min": 60,
+    "max": 60
+   },
+   "tempo": null,
+   "cues": [
+    "Swing the arms",
+    "Lift the knees to a comfortable height"
+   ],
+   "alternatives": [],
+   "source": "plan"
+  },
+  {
+   "id": "ex.cat-cow",
+   "name": "Cat-cow",
+   "sessionTags": [
+    "warmup"
+   ],
+   "block": "warmup",
+   "pattern": "mobility",
+   "muscles": [
+    "spineExtensors",
+    "core"
+   ],
+   "needs": [],
+   "load": null,
+   "kneeLoad": "none",
+   "spineLoad": "low",
+   "tags": [],
+   "target": {
+    "sets": 1,
+    "measure": "reps",
+    "min": 8,
+    "max": 8
+   },
+   "tempo": null,
+   "cues": [
+    "On hands and knees",
+    "Slow, small range"
+   ],
+   "pictures": {
+    "pose": "cat-cow"
+   },
+   "alternatives": [],
+   "source": "plan"
+  },
+  {
+   "id": "ex.hip-hinge-bw",
+   "name": "Hip hinge, no weight",
+   "sessionTags": [
+    "warmup"
+   ],
+   "block": "warmup",
+   "pattern": "hinge",
+   "muscles": [
+    "hamstrings",
+    "glutes"
+   ],
+   "needs": [],
+   "load": null,
+   "kneeLoad": "none",
+   "spineLoad": "low",
+   "tags": [
+    "hinge"
+   ],
+   "target": {
+    "sets": 1,
+    "measure": "reps",
+    "min": 10,
+    "max": 10
+   },
+   "tempo": [
+    {
+     "cue": "down",
+     "sec": 2
+    },
+    {
+     "cue": "up",
+     "sec": 1
+    }
+   ],
+   "cues": [
+    "Hands on hips",
+    "Push the hips back, back flat"
+   ],
+   "safetyNote": "Not in the first hour after getting up. Bend at the hips, back flat.",
+   "pictures": {
+    "pose": "hip-hinge"
+   },
+   "alternatives": [],
+   "source": "plan"
+  },
+  {
+   "id": "ex.sit-to-stand-easy",
+   "name": "Sit-to-stand, easy speed",
+   "sessionTags": [
+    "warmup"
+   ],
+   "block": "warmup",
+   "pattern": "squat",
+   "muscles": [
+    "quads",
+    "glutes"
+   ],
+   "needs": [
+    "chair"
+   ],
+   "load": null,
+   "kneeLoad": "low",
+   "spineLoad": "none",
+   "tags": [
+    "kneeDominant"
+   ],
+   "target": {
+    "sets": 1,
+    "measure": "reps",
+    "min": 8,
+    "max": 8
+   },
+   "tempo": [
+    {
+     "cue": "down",
+     "sec": 2
+    },
+    {
+     "cue": "up",
+     "sec": 1
+    }
+   ],
+   "cues": [
+    "From the 18 in chair",
+    "Easy speed"
+   ],
+   "pictures": {
+    "pose": "fast-sit-to-stand"
+   },
+   "alternatives": [],
+   "source": "plan"
+  },
+  {
+   "id": "ex.lateral-band-walk",
+   "name": "Lateral band walk",
+   "sessionTags": [
+    "warmup"
+   ],
+   "block": "warmup",
+   "pattern": "balance",
+   "muscles": [
+    "hipAbductors",
+    "glutes"
+   ],
+   "needs": [],
+   "load": {
+    "kinds": [
+     "band",
+     "loopBand"
+    ],
+    "count": 1,
+    "start": "eq.band-light",
+    "bodyweightOk": true
+   },
+   "kneeLoad": "none",
+   "spineLoad": "none",
+   "tags": [],
+   "target": {
+    "sets": 1,
+    "measure": "steps",
+    "min": 10,
+    "max": 10,
+    "perSide": true
+   },
+   "tempo": null,
+   "cues": [
+    "Light band around the ankles",
+    "Knees soft, step sideways"
+   ],
+   "pictures": {
+    "pose": "lateral-band-walk"
+   },
+   "alternatives": [],
+   "source": "plan"
+  },
+  {
+   "id": "ex.pull-apart",
+   "name": "Pull-apart",
+   "sessionTags": [
+    "warmup"
+   ],
+   "block": "warmup",
+   "pattern": "pull",
+   "muscles": [
+    "upperBack",
+    "shoulders"
+   ],
+   "needs": [],
+   "load": {
+    "kinds": [
+     "band",
+     "cord"
+    ],
+    "count": 1,
+    "start": "eq.band-light",
+    "bodyweightOk": true,
+    "bodyweightNote": "No band: open the arms wide and squeeze the shoulder blades."
+   },
+   "kneeLoad": "none",
+   "spineLoad": "none",
+   "tags": [],
+   "target": {
+    "sets": 1,
+    "measure": "reps",
+    "min": 12,
+    "max": 12
+   },
+   "tempo": [
+    {
+     "cue": "pull",
+     "sec": 1
+    },
+    {
+     "cue": "back",
+     "sec": 2
+    }
+   ],
+   "cues": [
+    "Arms straight in front",
+    "Pull the hands wide apart"
+   ],
+   "pictures": {
+    "pose": "pull-apart"
+   },
+   "alternatives": [],
+   "source": "plan"
+  },
+  {
+   "id": "ex.calf-raise-wall",
+   "name": "Calf raises, both feet",
+   "sessionTags": [
+    "warmup"
+   ],
+   "block": "warmup",
+   "pattern": "balance",
+   "muscles": [
+    "calves"
+   ],
+   "needs": [
+    "wall"
+   ],
+   "load": null,
+   "kneeLoad": "none",
+   "spineLoad": "none",
+   "tags": [],
+   "target": {
+    "sets": 1,
+    "measure": "reps",
+    "min": 12,
+    "max": 12
+   },
+   "tempo": [
+    {
+     "cue": "up",
+     "sec": 1
+    },
+    {
+     "cue": "down",
+     "sec": 2
+    }
+   ],
+   "cues": [
+    "Hold the wall",
+    "Up on the toes, down slowly"
+   ],
+   "pictures": {
+    "pose": "single-leg-calf-raise",
+    "hideLoad": true
+   },
+   "alternatives": [],
+   "source": "plan"
+  },
+  {
+   "id": "ex.fast-sit-to-stand",
+   "name": "Fast sit-to-stand",
+   "sessionTags": [
+    "A"
+   ],
+   "block": "power",
+   "pattern": "power",
+   "muscles": [
+    "quads",
+    "glutes"
+   ],
+   "needs": [
+    "chair"
+   ],
+   "load": {
+    "kinds": [
+     "dumbbell"
+    ],
+    "count": 1,
+    "start": null,
+    "bodyweightOk": true
+   },
+   "kneeLoad": "medium",
+   "spineLoad": "none",
+   "tags": [
+    "kneeDominant"
+   ],
+   "target": {
+    "sets": 3,
+    "measure": "reps",
+    "min": 5,
+    "max": 5
+   },
+   "tempo": [
+    {
+     "cue": "up",
+     "sec": 1,
+     "fast": true
+    },
+    {
+     "cue": "down",
+     "sec": 3
+    }
+   ],
+   "cues": [
+    "Arms crossed",
+    "Stand up as fast as possible",
+    "Sit down slowly, 3 s"
+   ],
+   "safetyNote": "Bend only as deep as stays pain-free; knee over the middle of the foot.",
+   "pictures": {
+    "pose": "fast-sit-to-stand"
+   },
+   "ladder": [
+    {
+     "label": "Bodyweight"
+    },
+    {
+     "label": "Hold 10 lb at the chest",
+     "equipmentId": "eq.db-10"
+    },
+    {
+     "label": "Hold 15 lb",
+     "equipmentId": "eq.db-15"
+    },
+    {
+     "label": "Hold 30 lb",
+     "equipmentId": "eq.db-30"
+    }
+   ],
+   "nextStep": "Hold 10, then 15, then 30 lb at the chest, rises still fast",
+   "alternatives": [
+    "ex.sit-to-stand-high-seat"
+   ],
+   "source": "plan"
+  },
+  {
+   "id": "ex.split-squat",
+   "name": "Split squat",
+   "sessionTags": [
+    "A"
+   ],
+   "block": "strength",
+   "pattern": "lunge",
+   "muscles": [
+    "quads",
+    "glutes"
+   ],
+   "needs": [],
+   "load": {
+    "kinds": [
+     "dumbbell"
+    ],
+    "count": 2,
+    "start": "eq.db-15",
+    "bodyweightOk": true,
+    "bodyweightNote": "No dumbbells: bodyweight, lower in 4 s."
+   },
+   "kneeLoad": "medium",
+   "spineLoad": "low",
+   "tags": [
+    "kneeDominant"
+   ],
+   "target": {
+    "sets": 3,
+    "measure": "reps",
+    "min": 8,
+    "max": 10,
+    "perSide": true
+   },
+   "tempo": [
+    {
+     "cue": "down",
+     "sec": 3
+    },
+    {
+     "cue": "up",
+     "sec": 1
+    }
+   ],
+   "cues": [
+    "Lower in 3 s",
+    "Front knee to about 90°",
+    "One hand on a chair back if needed"
+   ],
+   "safetyNote": "Bend only as deep as stays pain-free; knee over the middle of the foot.",
+   "pictures": {
+    "pose": "split-squat"
+   },
+   "ladder": [
+    {
+     "label": "2 × 15 lb",
+     "equipmentId": "eq.db-15"
+    },
+    {
+     "label": "2 × 30 lb",
+     "equipmentId": "eq.db-30"
+    },
+    {
+     "label": "4 s lowering",
+     "tempoDown": 4
+    },
+    {
+     "label": "4th set",
+     "sets": 4
+    }
+   ],
+   "nextStep": "2 × 30 lb, then a 4 s lowering",
+   "alternatives": [
+    "ex.fast-step-up",
+    "ex.split-squat-counter"
+   ],
+   "source": "plan"
+  },
+  {
+   "id": "ex.one-arm-row",
+   "name": "One-arm dumbbell row",
+   "sessionTags": [
+    "A"
+   ],
+   "block": "strength",
+   "pattern": "pull",
+   "muscles": [
+    "upperBack",
+    "lats",
+    "biceps"
+   ],
+   "needs": [
+    "chair"
+   ],
+   "load": {
+    "kinds": [
+     "dumbbell"
+    ],
+    "count": 1,
+    "start": "eq.db-30"
+   },
+   "kneeLoad": "none",
+   "spineLoad": "low",
+   "tags": [],
+   "target": {
+    "sets": 3,
+    "measure": "reps",
+    "min": 10,
+    "max": 10,
+    "perSide": true
+   },
+   "tempo": [
+    {
+     "cue": "pull",
+     "sec": 1
+    },
+    {
+     "cue": "back",
+     "sec": 3
+    }
+   ],
+   "cues": [
+    "Free hand and same-side knee on a sturdy chair",
+    "Back flat and level",
+    "Pull the elbow toward the hip, no twisting"
+   ],
+   "pictures": {
+    "pose": "one-arm-row"
+   },
+   "ladder": [
+    {
+     "label": "30 lb",
+     "equipmentId": "eq.db-30"
+    },
+    {
+     "label": "4 s lowering",
+     "tempoDown": 4
+    },
+    {
+     "label": "4th set",
+     "sets": 4
+    }
+   ],
+   "nextStep": "4 s lowering, then a 4th set",
+   "alternatives": [
+    "ex.cord-row",
+    "ex.bag-row"
+   ],
+   "source": "plan"
+  },
+  {
+   "id": "ex.romanian-deadlift",
+   "name": "Romanian deadlift",
+   "sessionTags": [
+    "A"
+   ],
+   "block": "strength",
+   "pattern": "hinge",
+   "muscles": [
+    "hamstrings",
+    "glutes",
+    "spineExtensors"
+   ],
+   "needs": [],
+   "load": {
+    "kinds": [
+     "dumbbell"
+    ],
+    "count": 2,
+    "start": "eq.db-15",
+    "bodyweightOk": true,
+    "bodyweightNote": "No dumbbells: bodyweight hinge, 3 × 12, lower in 4 s."
+   },
+   "kneeLoad": "none",
+   "spineLoad": "medium",
+   "tags": [
+    "hinge"
+   ],
+   "target": {
+    "sets": 3,
+    "measure": "reps",
+    "min": 10,
+    "max": 10
+   },
+   "tempo": [
+    {
+     "cue": "down",
+     "sec": 3
+    },
+    {
+     "cue": "up",
+     "sec": 1
+    }
+   ],
+   "cues": [
+    "Back flat",
+    "Push the hips back",
+    "Lower only to just below the knee"
+   ],
+   "safetyNote": "Not in the first hour after getting up. Bend at the hips, back flat.",
+   "pictures": {
+    "pose": "romanian-deadlift"
+   },
+   "ladder": [
+    {
+     "label": "2 × 15 lb (learning)",
+     "equipmentId": "eq.db-15"
+    },
+    {
+     "label": "2 × 30 lb",
+     "equipmentId": "eq.db-30"
+    },
+    {
+     "label": "4 s lowering",
+     "tempoDown": 4
+    },
+    {
+     "label": "4th set",
+     "sets": 4
+    }
+   ],
+   "nextStep": "2 × 30 lb, then a 4 s lowering",
+   "alternatives": [
+    "ex.glute-bridge"
+   ],
+   "source": "plan"
+  },
+  {
+   "id": "ex.standing-chest-press",
+   "name": "Standing chest press",
+   "sessionTags": [
+    "A"
+   ],
+   "block": "strength",
+   "pattern": "push",
+   "muscles": [
+    "chest",
+    "shoulders",
+    "triceps"
+   ],
+   "needs": [],
+   "load": {
+    "kinds": [
+     "cord"
+    ],
+    "count": 1,
+    "start": "eq.cord-10"
+   },
+   "kneeLoad": "none",
+   "spineLoad": "low",
+   "tags": [],
+   "target": {
+    "sets": 3,
+    "measure": "reps",
+    "min": 10,
+    "max": 12
+   },
+   "tempo": [
+    {
+     "cue": "press",
+     "sec": 1
+    },
+    {
+     "cue": "back",
+     "sec": 2
+    }
+   ],
+   "cues": [
+    "Anchor behind you, staggered stance",
+    "Ribs down, do not arch the back"
+   ],
+   "pictures": {
+    "pose": "standing-chest-press"
+   },
+   "ladder": [
+    {
+     "label": "Lightest cord that feels a 3",
+     "equipmentId": "eq.cord-10"
+    },
+    {
+     "label": "Next stronger cord"
+    },
+    {
+     "label": "Two cords"
+    }
+   ],
+   "nextStep": "Next stronger cord, or two cords",
+   "alternatives": [
+    "ex.counter-push-up"
+   ],
+   "source": "plan"
+  },
+  {
+   "id": "ex.glute-bridge",
+   "name": "Weighted glute bridge",
+   "sessionTags": [
+    "A"
+   ],
+   "block": "strength",
+   "pattern": "hinge",
+   "muscles": [
+    "glutes",
+    "hamstrings",
+    "hipAbductors"
+   ],
+   "needs": [],
+   "load": {
+    "kinds": [
+     "dumbbell"
+    ],
+    "count": 1,
+    "start": "eq.db-30",
+    "also": [
+     "eq.band-strong"
+    ],
+    "bodyweightOk": true,
+    "bodyweightNote": "No weight or band: bodyweight bridge, 3 s hold at the top."
+   },
+   "kneeLoad": "none",
+   "spineLoad": "none",
+   "tags": [],
+   "target": {
+    "sets": 3,
+    "measure": "reps",
+    "min": 12,
+    "max": 12
+   },
+   "tempo": [
+    {
+     "cue": "up",
+     "sec": 1
+    },
+    {
+     "cue": "hold",
+     "sec": 2
+    },
+    {
+     "cue": "down",
+     "sec": 2
+    }
+   ],
+   "cues": [
+    "Push the knees out against the band",
+    "2 s hold at the top"
+   ],
+   "pictures": {
+    "pose": "glute-bridge"
+   },
+   "ladder": [
+    {
+     "label": "30 lb + strong band",
+     "equipmentId": "eq.db-30"
+    },
+    {
+     "label": "Single-leg bridge",
+     "exerciseId": "ex.single-leg-bridge"
+    }
+   ],
+   "nextStep": "Single-leg bridge",
+   "alternatives": [
+    "ex.glute-bridge-band",
+    "ex.single-leg-bridge"
+   ],
+   "source": "plan"
+  },
+  {
+   "id": "ex.farmers-carry",
+   "name": "Farmer's carry",
+   "sessionTags": [
+    "A"
+   ],
+   "block": "strength",
+   "pattern": "carry",
+   "muscles": [
+    "grip",
+    "core",
+    "upperBack"
+   ],
+   "needs": [],
+   "load": {
+    "kinds": [
+     "dumbbell"
+    ],
+    "count": 2,
+    "start": "eq.db-30"
+   },
+   "kneeLoad": "none",
+   "spineLoad": "low",
+   "tags": [],
+   "target": {
+    "sets": 3,
+    "measure": "metres",
+    "min": 30,
+    "max": 40
+   },
+   "tempo": null,
+   "cues": [
+    "Tall posture",
+    "Slow steps"
+   ],
+   "pictures": {
+    "pose": "farmers-carry"
+   },
+   "ladder": [
+    {
+     "label": "2 × 30 lb, 30 m"
+    },
+    {
+     "label": "Longer distance"
+    },
+    {
+     "label": "Slower walk"
+    }
+   ],
+   "nextStep": "Longer distance, then a slower walk",
+   "alternatives": [
+    "ex.suitcase-carry",
+    "ex.bag-carry"
+   ],
+   "source": "plan"
+  },
+  {
+   "id": "ex.ball-dead-bug",
+   "name": "Ball dead bug",
+   "sessionTags": [
+    "A"
+   ],
+   "block": "core",
+   "pattern": "core",
+   "muscles": [
+    "core"
+   ],
+   "needs": [
+    "ball"
+   ],
+   "load": null,
+   "kneeLoad": "none",
+   "spineLoad": "none",
+   "tags": [],
+   "target": {
+    "sets": 2,
+    "measure": "reps",
+    "min": 6,
+    "max": 6,
+    "perSide": true
+   },
+   "tempo": [
+    {
+     "cue": "reach",
+     "sec": 3
+    },
+    {
+     "cue": "back",
+     "sec": 2
+    }
+   ],
+   "cues": [
+    "Squeeze the ball between one hand and the opposite knee",
+    "Extend the other arm and leg slowly",
+    "Low back stays lightly on the floor"
+   ],
+   "pictures": {
+    "pose": "ball-dead-bug"
+   },
+   "nextStep": "Slower, longer reach",
+   "alternatives": [
+    "ex.dead-bug"
+   ],
+   "source": "plan"
+  },
+  {
+   "id": "ex.side-plank-knees",
+   "name": "Side plank on knees",
+   "sessionTags": [
+    "A"
+   ],
+   "block": "core",
+   "pattern": "core",
+   "muscles": [
+    "obliques",
+    "core"
+   ],
+   "needs": [],
+   "load": null,
+   "kneeLoad": "none",
+   "spineLoad": "none",
+   "tags": [],
+   "target": {
+    "sets": 2,
+    "measure": "seconds",
+    "min": 20,
+    "max": 30,
+    "perSide": true
+   },
+   "tempo": null,
+   "cues": [
+    "On knees and forearm",
+    "Straight line from knees to head",
+    "Move to the feet when 30 s is easy"
+   ],
+   "pictures": {
+    "pose": "side-plank-knees"
+   },
+   "nextStep": "Side plank on the feet",
+   "alternatives": [
+    "ex.wall-side-lean"
+   ],
+   "source": "plan"
+  },
+  {
+   "id": "ex.single-leg-stance",
+   "name": "Single-leg stance",
+   "sessionTags": [
+    "A"
+   ],
+   "block": "balance",
+   "pattern": "balance",
+   "muscles": [
+    "hipAbductors",
+    "calves"
+   ],
+   "needs": [
+    "counter"
+   ],
+   "load": null,
+   "kneeLoad": "none",
+   "spineLoad": "none",
+   "tags": [],
+   "target": {
+    "sets": 2,
+    "measure": "seconds",
+    "min": 30,
+    "max": 30,
+    "perSide": true
+   },
+   "tempo": null,
+   "cues": [
+    "Next to a counter",
+    "Progress: head turns, then eyes closed"
+   ],
+   "pictures": {
+    "pose": "single-leg-stance"
+   },
+   "nextStep": "Head turns, then eyes closed",
+   "alternatives": [
+    "ex.heel-to-toe-stance"
+   ],
+   "source": "plan"
+  },
+  {
+   "id": "ex.fast-step-up",
+   "name": "Fast step-up",
+   "sessionTags": [
+    "B"
+   ],
+   "block": "power",
+   "pattern": "power",
+   "muscles": [
+    "quads",
+    "glutes"
+   ],
+   "needs": [
+    "step"
+   ],
+   "load": {
+    "kinds": [
+     "dumbbell"
+    ],
+    "count": 2,
+    "start": null,
+    "bodyweightOk": true
+   },
+   "kneeLoad": "medium",
+   "spineLoad": "none",
+   "tags": [
+    "kneeDominant"
+   ],
+   "target": {
+    "sets": 3,
+    "measure": "reps",
+    "min": 6,
+    "max": 6,
+    "perSide": true
+   },
+   "tempo": [
+    {
+     "cue": "up",
+     "sec": 1,
+     "fast": true
+    },
+    {
+     "cue": "down",
+     "sec": 2
+    }
+   ],
+   "cues": [
+    "Hand on the rail",
+    "Drive up fast, step down slowly",
+    "Lead leg does all the work"
+   ],
+   "safetyNote": "Bend only as deep as stays pain-free; knee over the middle of the foot.",
+   "pictures": {
+    "pose": "fast-step-up"
+   },
+   "ladder": [
+    {
+     "label": "Bodyweight"
+    },
+    {
+     "label": "Hold 10 lb dumbbells",
+     "equipmentId": "eq.db-10"
+    },
+    {
+     "label": "Hold 15 lb",
+     "equipmentId": "eq.db-15"
+    }
+   ],
+   "nextStep": "Hold 10 lb dumbbells, then 15 lb",
+   "alternatives": [
+    "ex.fast-sit-to-stand"
+   ],
+   "source": "plan"
+  },
+  {
+   "id": "ex.goblet-box-squat",
+   "name": "Goblet box squat",
+   "sessionTags": [
+    "B"
+   ],
+   "block": "strength",
+   "pattern": "squat",
+   "muscles": [
+    "quads",
+    "glutes"
+   ],
+   "needs": [
+    "chair"
+   ],
+   "load": {
+    "kinds": [
+     "dumbbell"
+    ],
+    "count": 1,
+    "start": "eq.db-30",
+    "bodyweightOk": true,
+    "bodyweightNote": "No dumbbell: bodyweight, lower in 4 s with a 2 s pause."
+   },
+   "kneeLoad": "medium",
+   "spineLoad": "low",
+   "tags": [
+    "kneeDominant"
+   ],
+   "target": {
+    "sets": 3,
+    "measure": "reps",
+    "min": 10,
+    "max": 12
+   },
+   "tempo": [
+    {
+     "cue": "down",
+     "sec": 3
+    },
+    {
+     "cue": "pause",
+     "sec": 1
+    },
+    {
+     "cue": "up",
+     "sec": 1
+    }
+   ],
+   "cues": [
+    "Dumbbell held at the chest",
+    "Lower in 3 s, touch the chair without sitting",
+    "1 s pause, stand"
+   ],
+   "safetyNote": "Bend only as deep as stays pain-free; knee over the middle of the foot.",
+   "pictures": {
+    "pose": "goblet-box-squat"
+   },
+   "ladder": [
+    {
+     "label": "30 lb",
+     "equipmentId": "eq.db-30"
+    },
+    {
+     "label": "4 s lowering",
+     "tempoDown": 4
+    },
+    {
+     "label": "2 s pause"
+    }
+   ],
+   "nextStep": "4 s lowering, then a 2 s pause",
+   "alternatives": [
+    "ex.sit-to-stand-weighted"
+   ],
+   "source": "plan"
+  },
+  {
+   "id": "ex.half-kneeling-pulldown",
+   "name": "Half-kneeling pulldown",
+   "sessionTags": [
+    "B"
+   ],
+   "block": "strength",
+   "pattern": "pull",
+   "muscles": [
+    "lats",
+    "upperBack"
+   ],
+   "needs": [],
+   "load": {
+    "kinds": [
+     "cord"
+    ],
+    "count": 1,
+    "start": "eq.cord-10"
+   },
+   "kneeLoad": "none",
+   "spineLoad": "low",
+   "tags": [],
+   "target": {
+    "sets": 3,
+    "measure": "reps",
+    "min": 10,
+    "max": 12
+   },
+   "tempo": [
+    {
+     "cue": "pull",
+     "sec": 1
+    },
+    {
+     "cue": "back",
+     "sec": 2
+    }
+   ],
+   "cues": [
+    "Anchor at the top",
+    "Pull the elbows down to the ribs",
+    "Chest tall"
+   ],
+   "pictures": {
+    "pose": "half-kneeling-pulldown"
+   },
+   "ladder": [
+    {
+     "label": "Lightest cord that feels a 3",
+     "equipmentId": "eq.cord-10"
+    },
+    {
+     "label": "Next stronger cord"
+    }
+   ],
+   "nextStep": "Next stronger cord",
+   "alternatives": [
+    "ex.cord-row",
+    "ex.wall-slide"
+   ],
+   "source": "plan"
+  },
+  {
+   "id": "ex.ball-hamstring-curl",
+   "name": "Ball hamstring curl",
+   "sessionTags": [
+    "B"
+   ],
+   "block": "strength",
+   "pattern": "hinge",
+   "muscles": [
+    "hamstrings",
+    "glutes"
+   ],
+   "needs": [
+    "ball"
+   ],
+   "load": null,
+   "kneeLoad": "low",
+   "spineLoad": "none",
+   "tags": [],
+   "target": {
+    "sets": 3,
+    "measure": "reps",
+    "min": 8,
+    "max": 12
+   },
+   "tempo": [
+    {
+     "cue": "in",
+     "sec": 1
+    },
+    {
+     "cue": "out",
+     "sec": 3
+    }
+   ],
+   "cues": [
+    "On your back, heels on the ball, lift the hips",
+    "Roll the ball in by bending the knees",
+    "Roll it out in 3 s, hips still up",
+    "Strong hamstrings protect the knee"
+   ],
+   "pictures": {
+    "pose": "ball-hamstring-curl"
+   },
+   "ladder": [
+    {
+     "label": "Both legs"
+    },
+    {
+     "label": "Ball fuller"
+    },
+    {
+     "label": "One leg at a time"
+    }
+   ],
+   "nextStep": "Ball fuller, then one leg at a time",
+   "alternatives": [
+    "ex.prone-curl-loop",
+    "ex.single-leg-bridge"
+   ],
+   "source": "plan"
+  },
+  {
+   "id": "ex.seated-shoulder-press",
+   "name": "Seated shoulder press",
+   "sessionTags": [
+    "B"
+   ],
+   "block": "strength",
+   "pattern": "push",
+   "muscles": [
+    "shoulders",
+    "triceps"
+   ],
+   "needs": [
+    "chair"
+   ],
+   "load": {
+    "kinds": [
+     "dumbbell"
+    ],
+    "count": 2,
+    "start": "eq.db-10"
+   },
+   "kneeLoad": "none",
+   "spineLoad": "low",
+   "tags": [],
+   "target": {
+    "sets": 3,
+    "measure": "reps",
+    "min": 10,
+    "max": 10
+   },
+   "tempo": [
+    {
+     "cue": "press",
+     "sec": 1
+    },
+    {
+     "cue": "back",
+     "sec": 2
+    }
+   ],
+   "cues": [
+    "Chair with a backrest",
+    "Back against the chair, no arching"
+   ],
+   "pictures": {
+    "pose": "seated-shoulder-press"
+   },
+   "ladder": [
+    {
+     "label": "2 × 10 lb",
+     "equipmentId": "eq.db-10"
+    },
+    {
+     "label": "2 × 15 lb",
+     "equipmentId": "eq.db-15"
+    },
+    {
+     "label": "4 s lowering",
+     "tempoDown": 4
+    }
+   ],
+   "nextStep": "2 × 15 lb, then a 4 s lowering",
+   "alternatives": [
+    "ex.seated-cord-press",
+    "ex.bottle-press"
+   ],
+   "source": "plan"
+  },
+  {
+   "id": "ex.single-leg-calf-raise",
+   "name": "Single-leg calf raise",
+   "sessionTags": [
+    "B"
+   ],
+   "block": "strength",
+   "pattern": "balance",
+   "muscles": [
+    "calves"
+   ],
+   "needs": [
+    "step"
+   ],
+   "load": {
+    "kinds": [
+     "dumbbell"
+    ],
+    "count": 1,
+    "start": "eq.db-15",
+    "bodyweightOk": true
+   },
+   "kneeLoad": "low",
+   "spineLoad": "none",
+   "tags": [],
+   "target": {
+    "sets": 3,
+    "measure": "reps",
+    "min": 12,
+    "max": 12,
+    "perSide": true
+   },
+   "tempo": [
+    {
+     "cue": "up",
+     "sec": 1
+    },
+    {
+     "cue": "hold",
+     "sec": 1
+    },
+    {
+     "cue": "down",
+     "sec": 2
+    }
+   ],
+   "cues": [
+    "Stair edge, hand on the rail",
+    "Full range, 1 s at the top"
+   ],
+   "pictures": {
+    "pose": "single-leg-calf-raise"
+   },
+   "ladder": [
+    {
+     "label": "15 lb",
+     "equipmentId": "eq.db-15"
+    },
+    {
+     "label": "30 lb",
+     "equipmentId": "eq.db-30"
+    },
+    {
+     "label": "2 s hold at the top"
+    }
+   ],
+   "nextStep": "30 lb, then a 2 s hold at the top",
+   "alternatives": [
+    "ex.calf-raise-wall"
+   ],
+   "source": "plan"
+  },
+  {
+   "id": "ex.pallof-press",
+   "name": "Pallof press",
+   "sessionTags": [
+    "B"
+   ],
+   "block": "strength",
+   "pattern": "core",
+   "muscles": [
+    "obliques",
+    "core"
+   ],
+   "needs": [],
+   "load": {
+    "kinds": [
+     "cord"
+    ],
+    "count": 1,
+    "start": "eq.cord-10"
+   },
+   "kneeLoad": "none",
+   "spineLoad": "low",
+   "tags": [
+    "antiRotation"
+   ],
+   "target": {
+    "sets": 3,
+    "measure": "reps",
+    "min": 10,
+    "max": 10,
+    "perSide": true
+   },
+   "tempo": [
+    {
+     "cue": "press",
+     "sec": 1
+    },
+    {
+     "cue": "hold",
+     "sec": 2
+    },
+    {
+     "cue": "back",
+     "sec": 1
+    }
+   ],
+   "cues": [
+    "Anchor at chest height, stand side-on",
+    "Press straight out and hold 2 s",
+    "Resist the pull, no twisting"
+   ],
+   "pictures": {
+    "pose": "pallof-press"
+   },
+   "ladder": [
+    {
+     "label": "Lightest cord that feels a 3",
+     "equipmentId": "eq.cord-10"
+    },
+    {
+     "label": "Next stronger cord"
+    },
+    {
+     "label": "5 s hold"
+    }
+   ],
+   "nextStep": "Next stronger cord, or a 5 s hold",
+   "alternatives": [
+    "ex.side-plank-knees"
+   ],
+   "source": "plan"
+  },
+  {
+   "id": "ex.suitcase-carry",
+   "name": "Suitcase carry",
+   "sessionTags": [
+    "B"
+   ],
+   "block": "strength",
+   "pattern": "carry",
+   "muscles": [
+    "obliques",
+    "grip",
+    "core"
+   ],
+   "needs": [],
+   "load": {
+    "kinds": [
+     "dumbbell"
+    ],
+    "count": 1,
+    "start": "eq.db-30"
+   },
+   "kneeLoad": "none",
+   "spineLoad": "low",
+   "tags": [],
+   "target": {
+    "sets": 2,
+    "measure": "metres",
+    "min": 30,
+    "max": 30,
+    "perSide": true
+   },
+   "tempo": null,
+   "cues": [
+    "One dumbbell in one hand",
+    "Stay upright, do not lean toward the weight"
+   ],
+   "pictures": {
+    "pose": "suitcase-carry"
+   },
+   "ladder": [
+    {
+     "label": "30 lb, 30 m"
+    },
+    {
+     "label": "Longer distance"
+    }
+   ],
+   "nextStep": "Longer distance",
+   "alternatives": [
+    "ex.farmers-carry",
+    "ex.bag-carry"
+   ],
+   "source": "plan"
+  },
+  {
+   "id": "ex.bird-dog",
+   "name": "Bird dog",
+   "sessionTags": [
+    "B"
+   ],
+   "block": "core",
+   "pattern": "core",
+   "muscles": [
+    "spineExtensors",
+    "glutes",
+    "core"
+   ],
+   "needs": [],
+   "load": null,
+   "kneeLoad": "none",
+   "spineLoad": "none",
+   "tags": [],
+   "target": {
+    "sets": 2,
+    "measure": "reps",
+    "min": 6,
+    "max": 6,
+    "perSide": true,
+    "holdSec": 5
+   },
+   "tempo": [
+    {
+     "cue": "reach",
+     "sec": 1
+    },
+    {
+     "cue": "hold",
+     "sec": 5
+    },
+    {
+     "cue": "back",
+     "sec": 1
+    }
+   ],
+   "cues": [
+    "Opposite arm and leg",
+    "Hips level",
+    "Hold 5 s"
+   ],
+   "pictures": {
+    "pose": "bird-dog"
+   },
+   "nextStep": "10 s hold",
+   "alternatives": [
+    "ex.arm-reach-hands-knees"
+   ],
+   "source": "plan"
+  },
+  {
+   "id": "ex.modified-curl-up",
+   "name": "Modified curl-up",
+   "sessionTags": [
+    "B"
+   ],
+   "block": "core",
+   "pattern": "core",
+   "muscles": [
+    "core"
+   ],
+   "needs": [],
+   "load": null,
+   "kneeLoad": "none",
+   "spineLoad": "low",
+   "tags": [
+    "curlUp"
+   ],
+   "target": {
+    "sets": 2,
+    "measure": "reps",
+    "min": 6,
+    "max": 6,
+    "holdSec": 8
+   },
+   "tempo": [
+    {
+     "cue": "lift",
+     "sec": 1
+    },
+    {
+     "cue": "hold",
+     "sec": 8
+    },
+    {
+     "cue": "down",
+     "sec": 1
+    }
+   ],
+   "cues": [
+    "Hands under the low back, one knee bent",
+    "Lift head and shoulders only a few cm",
+    "Neck still, hold 8 s"
+   ],
+   "pictures": {
+    "pose": "modified-curl-up"
+   },
+   "nextStep": "10 s hold",
+   "alternatives": [
+    "ex.ball-dead-bug"
+   ],
+   "source": "plan"
+  },
+  {
+   "id": "ex.heel-to-toe-walk",
+   "name": "Heel-to-toe walk",
+   "sessionTags": [
+    "B"
+   ],
+   "block": "balance",
+   "pattern": "balance",
+   "muscles": [
+    "calves",
+    "hipAbductors"
+   ],
+   "needs": [
+    "counter"
+   ],
+   "load": null,
+   "kneeLoad": "none",
+   "spineLoad": "none",
+   "tags": [],
+   "target": {
+    "sets": 2,
+    "measure": "steps",
+    "min": 10,
+    "max": 10
+   },
+   "tempo": null,
+   "cues": [
+    "Along a counter",
+    "Heel touches toe, same line",
+    "Progress: backward, then with head turns"
+   ],
+   "pictures": {
+    "pose": "heel-to-toe-walk"
+   },
+   "nextStep": "Backward, then with head turns",
+   "alternatives": [
+    "ex.heel-to-toe-stance"
+   ],
+   "source": "plan"
+  },
+  {
+   "id": "ex.sit-to-stand-high-seat",
+   "name": "Sit-to-stand from a higher seat",
+   "sessionTags": [
+    "alt"
+   ],
+   "block": "power",
+   "pattern": "power",
+   "muscles": [
+    "quads",
+    "glutes"
+   ],
+   "needs": [
+    "chair"
+   ],
+   "load": null,
+   "kneeLoad": "low",
+   "spineLoad": "none",
+   "tags": [
+    "kneeDominant"
+   ],
+   "target": {
+    "sets": 3,
+    "measure": "reps",
+    "min": 5,
+    "max": 5
+   },
+   "tempo": [
+    {
+     "cue": "up",
+     "sec": 1,
+     "fast": true
+    },
+    {
+     "cue": "down",
+     "sec": 3
+    }
+   ],
+   "cues": [
+    "Higher seat, less knee bend",
+    "Arms crossed, up fast, down slowly"
+   ],
+   "safetyNote": "Bend only as deep as stays pain-free; knee over the middle of the foot.",
+   "pictures": {
+    "pose": "fast-sit-to-stand"
+   },
+   "source": "plan-alternative",
+   "alternatives": []
+  },
+  {
+   "id": "ex.split-squat-counter",
+   "name": "Split squat holding a counter",
+   "sessionTags": [
+    "alt"
+   ],
+   "block": "strength",
+   "pattern": "lunge",
+   "muscles": [
+    "quads",
+    "glutes"
+   ],
+   "needs": [
+    "counter"
+   ],
+   "load": null,
+   "kneeLoad": "medium",
+   "spineLoad": "none",
+   "tags": [
+    "kneeDominant"
+   ],
+   "target": {
+    "sets": 3,
+    "measure": "reps",
+    "min": 8,
+    "max": 10,
+    "perSide": true
+   },
+   "tempo": [
+    {
+     "cue": "down",
+     "sec": 3
+    },
+    {
+     "cue": "up",
+     "sec": 1
+    }
+   ],
+   "cues": [
+    "Both hands on the counter",
+    "Lower in 3 s, front knee to about 90°"
+   ],
+   "safetyNote": "Bend only as deep as stays pain-free; knee over the middle of the foot.",
+   "pictures": {
+    "pose": "split-squat",
+    "hideLoad": true
+   },
+   "source": "plan-alternative",
+   "alternatives": []
+  },
+  {
+   "id": "ex.cord-row",
+   "name": "Cord row from chest height",
+   "sessionTags": [
+    "alt"
+   ],
+   "block": "strength",
+   "pattern": "pull",
+   "muscles": [
+    "upperBack",
+    "lats"
+   ],
+   "needs": [],
+   "load": {
+    "kinds": [
+     "cord"
+    ],
+    "count": 1,
+    "start": "eq.cord-10"
+   },
+   "kneeLoad": "none",
+   "spineLoad": "low",
+   "tags": [],
+   "target": {
+    "sets": 3,
+    "measure": "reps",
+    "min": 10,
+    "max": 12
+   },
+   "tempo": [
+    {
+     "cue": "pull",
+     "sec": 1
+    },
+    {
+     "cue": "back",
+     "sec": 2
+    }
+   ],
+   "cues": [
+    "Anchor at chest height",
+    "Pull the elbows back, squeeze the shoulder blades",
+    "Lean back slightly for a pulldown feel"
+   ],
+   "source": "plan-alternative",
+   "alternatives": []
+  },
+  {
+   "id": "ex.counter-push-up",
+   "name": "Push-up with hands on a counter",
+   "sessionTags": [
+    "alt"
+   ],
+   "block": "strength",
+   "pattern": "push",
+   "muscles": [
+    "chest",
+    "triceps",
+    "shoulders"
+   ],
+   "needs": [
+    "counter"
+   ],
+   "load": null,
+   "kneeLoad": "none",
+   "spineLoad": "none",
+   "tags": [],
+   "target": {
+    "sets": 3,
+    "measure": "reps",
+    "min": 10,
+    "max": 12
+   },
+   "tempo": [
+    {
+     "cue": "down",
+     "sec": 2
+    },
+    {
+     "cue": "push",
+     "sec": 1
+    }
+   ],
+   "cues": [
+    "Hands on the counter edge",
+    "Body straight, lower the chest to the counter"
+   ],
+   "source": "plan-alternative",
+   "alternatives": []
+  },
+  {
+   "id": "ex.glute-bridge-band",
+   "name": "Glute bridge, band only",
+   "sessionTags": [
+    "alt"
+   ],
+   "block": "strength",
+   "pattern": "hinge",
+   "muscles": [
+    "glutes",
+    "hipAbductors"
+   ],
+   "needs": [],
+   "load": {
+    "kinds": [
+     "band",
+     "loopBand"
+    ],
+    "count": 1,
+    "start": "eq.band-strong",
+    "bodyweightOk": true
+   },
+   "kneeLoad": "none",
+   "spineLoad": "none",
+   "tags": [],
+   "target": {
+    "sets": 3,
+    "measure": "reps",
+    "min": 12,
+    "max": 12
+   },
+   "tempo": [
+    {
+     "cue": "up",
+     "sec": 1
+    },
+    {
+     "cue": "hold",
+     "sec": 2
+    },
+    {
+     "cue": "down",
+     "sec": 2
+    }
+   ],
+   "cues": [
+    "Band above the knees",
+    "Push the knees out, 2 s hold at the top"
+   ],
+   "pictures": {
+    "pose": "glute-bridge",
+    "hideLoad": true
+   },
+   "source": "plan-alternative",
+   "alternatives": []
+  },
+  {
+   "id": "ex.single-leg-bridge",
+   "name": "Single-leg glute bridge",
+   "sessionTags": [
+    "alt"
+   ],
+   "block": "strength",
+   "pattern": "hinge",
+   "muscles": [
+    "glutes",
+    "hamstrings"
+   ],
+   "needs": [],
+   "load": null,
+   "kneeLoad": "none",
+   "spineLoad": "none",
+   "tags": [],
+   "target": {
+    "sets": 3,
+    "measure": "reps",
+    "min": 8,
+    "max": 10,
+    "perSide": true
+   },
+   "tempo": [
+    {
+     "cue": "up",
+     "sec": 1
+    },
+    {
+     "cue": "hold",
+     "sec": 2
+    },
+    {
+     "cue": "down",
+     "sec": 2
+    }
+   ],
+   "cues": [
+    "One foot down, the other knee up",
+    "Hips level, 2 s hold at the top"
+   ],
+   "pictures": {
+    "pose": "glute-bridge",
+    "hideLoad": true
+   },
+   "source": "plan-progression",
+   "alternatives": []
+  },
+  {
+   "id": "ex.dead-bug",
+   "name": "Dead bug without the ball",
+   "sessionTags": [
+    "alt"
+   ],
+   "block": "core",
+   "pattern": "core",
+   "muscles": [
+    "core"
+   ],
+   "needs": [],
+   "load": null,
+   "kneeLoad": "none",
+   "spineLoad": "none",
+   "tags": [],
+   "target": {
+    "sets": 2,
+    "measure": "reps",
+    "min": 6,
+    "max": 6,
+    "perSide": true
+   },
+   "tempo": [
+    {
+     "cue": "reach",
+     "sec": 3
+    },
+    {
+     "cue": "back",
+     "sec": 2
+    }
+   ],
+   "cues": [
+    "Arms up, knees over the hips",
+    "Extend opposite arm and leg slowly",
+    "Low back stays lightly on the floor"
+   ],
+   "pictures": {
+    "pose": "ball-dead-bug"
+   },
+   "source": "plan-alternative",
+   "alternatives": []
+  },
+  {
+   "id": "ex.wall-side-lean",
+   "name": "Side lean with forearm on a wall",
+   "sessionTags": [
+    "alt"
+   ],
+   "block": "core",
+   "pattern": "core",
+   "muscles": [
+    "obliques"
+   ],
+   "needs": [
+    "wall"
+   ],
+   "load": null,
+   "kneeLoad": "none",
+   "spineLoad": "none",
+   "tags": [],
+   "target": {
+    "sets": 2,
+    "measure": "seconds",
+    "min": 20,
+    "max": 30,
+    "perSide": true
+   },
+   "tempo": null,
+   "cues": [
+    "Forearm on the wall, feet away from it",
+    "Straight line from feet to head"
+   ],
+   "source": "plan-alternative",
+   "alternatives": []
+  },
+  {
+   "id": "ex.heel-to-toe-stance",
+   "name": "Heel-to-toe stance",
+   "sessionTags": [
+    "alt"
+   ],
+   "block": "balance",
+   "pattern": "balance",
+   "muscles": [
+    "calves",
+    "hipAbductors"
+   ],
+   "needs": [
+    "counter"
+   ],
+   "load": null,
+   "kneeLoad": "none",
+   "spineLoad": "none",
+   "tags": [],
+   "target": {
+    "sets": 2,
+    "measure": "seconds",
+    "min": 30,
+    "max": 30
+   },
+   "tempo": null,
+   "cues": [
+    "One foot right in front of the other",
+    "Hand near the counter"
+   ],
+   "source": "plan-alternative",
+   "alternatives": []
+  },
+  {
+   "id": "ex.sit-to-stand-weighted",
+   "name": "Sit-to-stand holding the dumbbell",
+   "sessionTags": [
+    "alt"
+   ],
+   "block": "strength",
+   "pattern": "squat",
+   "muscles": [
+    "quads",
+    "glutes"
+   ],
+   "needs": [
+    "chair"
+   ],
+   "load": {
+    "kinds": [
+     "dumbbell"
+    ],
+    "count": 1,
+    "start": "eq.db-15",
+    "bodyweightOk": true
+   },
+   "kneeLoad": "medium",
+   "spineLoad": "none",
+   "tags": [
+    "kneeDominant"
+   ],
+   "target": {
+    "sets": 3,
+    "measure": "reps",
+    "min": 10,
+    "max": 12
+   },
+   "tempo": [
+    {
+     "cue": "down",
+     "sec": 3
+    },
+    {
+     "cue": "up",
+     "sec": 1
+    }
+   ],
+   "cues": [
+    "Dumbbell at the chest",
+    "Lower in 3 s, stand"
+   ],
+   "safetyNote": "Bend only as deep as stays pain-free; knee over the middle of the foot.",
+   "pictures": {
+    "pose": "fast-sit-to-stand"
+   },
+   "source": "plan-alternative",
+   "alternatives": []
+  },
+  {
+   "id": "ex.prone-curl-loop",
+   "name": "Prone curl with a Synergee loop",
+   "sessionTags": [
+    "alt"
+   ],
+   "block": "strength",
+   "pattern": "hinge",
+   "muscles": [
+    "hamstrings"
+   ],
+   "needs": [],
+   "load": {
+    "kinds": [
+     "loopBand"
+    ],
+    "count": 1,
+    "start": "eq.loop-1"
+   },
+   "kneeLoad": "low",
+   "spineLoad": "none",
+   "tags": [],
+   "target": {
+    "sets": 3,
+    "measure": "reps",
+    "min": 10,
+    "max": 12
+   },
+   "tempo": [
+    {
+     "cue": "curl",
+     "sec": 1
+    },
+    {
+     "cue": "back",
+     "sec": 3
+    }
+   ],
+   "cues": [
+    "Face down, loop anchored low around the ankle",
+    "Curl the heel up, lower in 3 s"
+   ],
+   "source": "plan-alternative",
+   "alternatives": []
+  },
+  {
+   "id": "ex.seated-cord-press",
+   "name": "Cord press from a seat",
+   "sessionTags": [
+    "alt"
+   ],
+   "block": "strength",
+   "pattern": "push",
+   "muscles": [
+    "shoulders",
+    "triceps"
+   ],
+   "needs": [
+    "chair"
+   ],
+   "load": {
+    "kinds": [
+     "cord"
+    ],
+    "count": 1,
+    "start": "eq.cord-10"
+   },
+   "kneeLoad": "none",
+   "spineLoad": "none",
+   "tags": [],
+   "target": {
+    "sets": 3,
+    "measure": "reps",
+    "min": 10,
+    "max": 10
+   },
+   "tempo": [
+    {
+     "cue": "press",
+     "sec": 1
+    },
+    {
+     "cue": "back",
+     "sec": 2
+    }
+   ],
+   "cues": [
+    "Seated, back against the chair",
+    "Press up, no arching"
+   ],
+   "source": "plan-alternative",
+   "alternatives": []
+  },
+  {
+   "id": "ex.arm-reach-hands-knees",
+   "name": "Arm-only reach on hands and knees",
+   "sessionTags": [
+    "alt"
+   ],
+   "block": "core",
+   "pattern": "core",
+   "muscles": [
+    "spineExtensors",
+    "core"
+   ],
+   "needs": [],
+   "load": null,
+   "kneeLoad": "none",
+   "spineLoad": "none",
+   "tags": [],
+   "target": {
+    "sets": 2,
+    "measure": "reps",
+    "min": 6,
+    "max": 6,
+    "perSide": true
+   },
+   "tempo": null,
+   "cues": [
+    "One arm forward at a time",
+    "Hips and back still"
+   ],
+   "pictures": {
+    "pose": "bird-dog"
+   },
+   "source": "plan-alternative",
+   "alternatives": []
+  },
+  {
+   "id": "ex.bag-row",
+   "name": "One-arm row with a filled bag",
+   "sessionTags": [
+    "alt"
+   ],
+   "block": "strength",
+   "pattern": "pull",
+   "muscles": [
+    "upperBack",
+    "lats"
+   ],
+   "needs": [
+    "chair"
+   ],
+   "load": null,
+   "kneeLoad": "none",
+   "spineLoad": "none",
+   "tags": [],
+   "target": {
+    "sets": 3,
+    "measure": "reps",
+    "min": 12,
+    "max": 12,
+    "perSide": true
+   },
+   "tempo": [
+    {
+     "cue": "pull",
+     "sec": 1
+    },
+    {
+     "cue": "back",
+     "sec": 3
+    }
+   ],
+   "cues": [
+    "A backpack or shopping bag with books or bottles",
+    "Hand and knee on a chair, back flat",
+    "Pull the elbow toward the hip, lower in 3 s"
+   ],
+   "pictures": {
+    "pose": "one-arm-row"
+   },
+   "source": "added-no-equipment",
+   "alternatives": []
+  },
+  {
+   "id": "ex.bag-carry",
+   "name": "Carry with household loads",
+   "sessionTags": [
+    "alt"
+   ],
+   "block": "strength",
+   "pattern": "carry",
+   "muscles": [
+    "grip",
+    "core"
+   ],
+   "needs": [],
+   "load": null,
+   "kneeLoad": "none",
+   "spineLoad": "none",
+   "tags": [],
+   "target": {
+    "sets": 3,
+    "measure": "metres",
+    "min": 30,
+    "max": 40
+   },
+   "tempo": null,
+   "cues": [
+    "Two filled bags or water packs",
+    "Tall posture, slow steps"
+   ],
+   "pictures": {
+    "pose": "farmers-carry"
+   },
+   "source": "added-no-equipment",
+   "alternatives": []
+  },
+  {
+   "id": "ex.wall-slide",
+   "name": "Wall slide",
+   "sessionTags": [
+    "alt"
+   ],
+   "block": "strength",
+   "pattern": "pull",
+   "muscles": [
+    "upperBack",
+    "shoulders"
+   ],
+   "needs": [
+    "wall"
+   ],
+   "load": null,
+   "kneeLoad": "none",
+   "spineLoad": "none",
+   "tags": [],
+   "target": {
+    "sets": 3,
+    "measure": "reps",
+    "min": 12,
+    "max": 12
+   },
+   "tempo": [
+    {
+     "cue": "up",
+     "sec": 2
+    },
+    {
+     "cue": "down",
+     "sec": 2
+    }
+   ],
+   "cues": [
+    "Back and arms against the wall",
+    "Slide the arms up, then pull the elbows down to the ribs"
+   ],
+   "source": "added-no-equipment",
+   "alternatives": []
+  },
+  {
+   "id": "ex.bottle-press",
+   "name": "Seated press with water bottles",
+   "sessionTags": [
+    "alt"
+   ],
+   "block": "strength",
+   "pattern": "push",
+   "muscles": [
+    "shoulders",
+    "triceps"
+   ],
+   "needs": [
+    "chair"
+   ],
+   "load": null,
+   "kneeLoad": "none",
+   "spineLoad": "none",
+   "tags": [],
+   "target": {
+    "sets": 3,
+    "measure": "reps",
+    "min": 12,
+    "max": 12
+   },
+   "tempo": [
+    {
+     "cue": "press",
+     "sec": 1
+    },
+    {
+     "cue": "back",
+     "sec": 2
+    }
+   ],
+   "cues": [
+    "A full bottle in each hand",
+    "Back against the chair, press overhead"
+   ],
+   "pictures": {
+    "pose": "seated-shoulder-press"
+   },
+   "source": "added-no-equipment",
+   "alternatives": []
+  }
+ ]
+}

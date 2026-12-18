@@ -1,0 +1,44 @@
+{
+  "version": "2026-12-17.1",
+  "$comment": "Session templates from the Training Plan. A block's exercises are done in turn, round by round (a pair = 1a, 1b, rest), for as many rounds as each exercise has sets; restSec is the rest after each round. The warm-up is the same every session.",
+  "warmup": { "minutes": 6, "items": ["ex.march", "ex.cat-cow", "ex.hip-hinge-bw", "ex.sit-to-stand-easy", "ex.lateral-band-walk", "ex.pull-apart", "ex.calf-raise-wall"] },
+  "templates": {
+    "A": {
+      "name": "Session A",
+      "focus": "Split squat and hip hinge.",
+      "minutes": 40,
+      "blocks": [
+        { "block": "power",    "label": "Power",      "restSec": 60, "items": ["ex.fast-sit-to-stand"] },
+        { "block": "strength", "label": "Strength 1", "restSec": 90, "items": ["ex.split-squat", "ex.one-arm-row"] },
+        { "block": "strength", "label": "Strength 2", "restSec": 90, "items": ["ex.romanian-deadlift", "ex.standing-chest-press"] },
+        { "block": "strength", "label": "Strength 3", "restSec": 90, "items": ["ex.glute-bridge", "ex.farmers-carry"] },
+        { "block": "core",     "label": "Core",       "restSec": 30, "items": ["ex.ball-dead-bug", "ex.side-plank-knees"] },
+        { "block": "balance",  "label": "Balance",    "restSec": 20, "items": ["ex.single-leg-stance"] }
+      ]
+    },
+    "B": {
+      "name": "Session B",
+      "focus": "Step-ups and a slow box squat, hamstrings, calves and anti-rotation.",
+      "minutes": 40,
+      "blocks": [
+        { "block": "power",    "label": "Power",      "restSec": 60, "items": ["ex.fast-step-up"] },
+        { "block": "strength", "label": "Strength 1", "restSec": 90, "items": ["ex.goblet-box-squat", "ex.half-kneeling-pulldown"] },
+        { "block": "strength", "label": "Strength 2", "restSec": 90, "items": ["ex.ball-hamstring-curl", "ex.seated-shoulder-press"] },
+        { "block": "strength", "label": "Strength 3", "restSec": 90, "items": ["ex.single-leg-calf-raise", "ex.pallof-press"] },
+        { "block": "strength", "label": "Strength 4", "restSec": 60, "items": ["ex.suitcase-carry"] },
+        { "block": "core",     "label": "Core",       "restSec": 30, "items": ["ex.bird-dog", "ex.modified-curl-up"] },
+        { "block": "balance",  "label": "Balance",    "restSec": 20, "items": ["ex.heel-to-toe-walk"] }
+      ]
+    },
+    "light": {
+      "name": "Light day",
+      "focus": "Mobility and balance, then a walk. Used from Phase 2 (red readiness).",
+      "minutes": 20,
+      "blocks": [
+        { "block": "mobility", "label": "Mobility", "restSec": 20, "items": ["ex.cat-cow", "ex.hip-hinge-bw", "ex.calf-raise-wall"] },
+        { "block": "balance",  "label": "Balance",  "restSec": 20, "items": ["ex.single-leg-stance", "ex.heel-to-toe-walk"] }
+      ],
+      "then": "walk"
+    }
+  }
+}
