@@ -343,5 +343,7 @@
  "reason.fit.none": "{name} left out: nothing fits the equipment here.",
  "reason.hard.excluded": "{name} left out by a safety rule.",
  "reason.phase1.repeat": "Same targets next time (progression rules come in Phase 2).",
- "reason.fit.bodyweightNote": "{note}"
+ "reason.fit.bodyweightNote": "{note}",
+ "kind.bag": "A filled bag",
+ "kind.bottles": "Water bottles"
 }

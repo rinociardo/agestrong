@@ -13,7 +13,7 @@
   "$defs": {
     "id": { "type": "string", "pattern": "^ex\\.[a-z0-9-]+$|^[0-9a-f-]{36}$" },
     "level": { "enum": ["none", "low", "medium", "high"] },
-    "kind": { "enum": ["dumbbell", "band", "loopBand", "cord", "mat", "ball", "chair", "step", "counter", "wall", "floor", "dynamometer", "scale"] },
+    "kind": { "enum": ["dumbbell", "band", "loopBand", "cord", "mat", "ball", "chair", "step", "counter", "wall", "floor", "bag", "bottles", "dynamometer", "scale"] },
     "phase": {
       "type": "object", "required": ["cue", "sec"], "additionalProperties": false,
       "properties": { "cue": { "type": "string", "minLength": 1 }, "sec": { "type": "number", "minimum": 0.5, "maximum": 30 }, "fast": { "type": "boolean" } }

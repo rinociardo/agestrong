@@ -449,10 +449,7 @@
     }
    ],
    "nextStep": "2 × 30 lb, then a 4 s lowering",
-   "alternatives": [
-    "ex.fast-step-up",
-    "ex.split-squat-counter"
-   ],
+   "alternatives": ["ex.split-squat-counter", "ex.fast-step-up"],
    "source": "plan"
   },
   {
@@ -2215,9 +2212,7 @@
     "upperBack",
     "lats"
    ],
-   "needs": [
-    "chair"
-   ],
+   "needs": ["bag", "chair"],
    "load": null,
    "kneeLoad": "none",
    "spineLoad": "none",
@@ -2262,7 +2257,7 @@
     "grip",
     "core"
    ],
-   "needs": [],
+   "needs": ["bag"],
    "load": null,
    "kneeLoad": "none",
    "spineLoad": "none",
@@ -2338,9 +2333,7 @@
     "shoulders",
     "triceps"
    ],
-   "needs": [
-    "chair"
-   ],
+   "needs": ["bottles", "chair"],
    "load": null,
    "kneeLoad": "none",
    "spineLoad": "none",

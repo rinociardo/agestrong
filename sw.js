@@ -6,10 +6,10 @@
 // version: it installs in the background, waits, and the page offers
 // "Update ready" — never during a session (js/app.js decides when to show it).
 //
-// Bump CACHE on every release that changes any file below. tests/sw.test.js
+// Bump CACHE on every release that changes any file below. A check in tests/run.js
 // fails if a shipped file is missing from SHELL.
 
-const CACHE = 'agestrong-v1';
+const CACHE = 'agestrong-v2';
 
 const SHELL = [
   './',
