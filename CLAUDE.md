@@ -62,6 +62,11 @@ Phases (each usable on its own; Rino accepts each before the next starts):
 6. Work through a phase on your own. Stop only for material questions; for small
    details pick a sensible default and note it in `docs/architecture.md`.
 7. Tests come first for the rules engine, progression and formulas.
+8. At each checkpoint, write `private/reports/checkpoint-N.md` (gitignored), so
+   Rino can ask for "review checkpoint N" in chat without copying and pasting.
+   It covers: what was built, test results, the commits since the last
+   checkpoint, deviations and defaults chosen, and what Rino must check on the
+   phone. Reviews come back in `private/reviews/`.
 
 ## Hard safety rules (never overridden by any other rule, setting or edit)
 

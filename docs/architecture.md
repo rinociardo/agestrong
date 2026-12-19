@@ -626,14 +626,19 @@ changed on request.
   them in Environments if they differ.
 - **Italy (no equipment):** five alternatives with household loads were added for
   Rino to review: bag row, bag carry, wall slide, bottle press, single-leg bridge.
+  "A filled bag" and "water bottles" are home items (assumed everywhere, like a
+  chair or a wall), and the exercises that use them list them under `needs`
+  (19 Dec 2026).
 - **Per-side exercises** log one value meaning "each side". Holds on both sides log
   the lower of the two.
 - **Rest times:** from the paper plan where given; otherwise 30 s for core and
   20 s for balance.
 - **Alternation:** a session counts as done once it has at least one logged set,
   even if it ended early. A session with no sets is removed.
-- **Pre-fill:** the value and load logged last time for that exercise; otherwise
-  the bottom of the target range and the start load.
+- **Pre-fill:** the value and load logged last time for that exercise **in the
+  same environment**; otherwise the bottom of the target range and the start
+  load. A bodyweight day in Italy never sets the loads in Delaware, and the other
+  way round (checkpoint 1 review, 19 Dec 2026).
 - **Logging:** "Done" logs a set in one tap. On the rating card, tapping a
   difficulty saves the result; pain (default "no pain") and the note are optional.
   Hold timers log automatically when they end. The rhythm player is optional.

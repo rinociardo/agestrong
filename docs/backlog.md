@@ -21,16 +21,17 @@ as CSV matching the Workout log spreadsheet columns. Logging a set takes at most
 
 **Blocked by:** nothing; Q1–Q3 were answered on 17 Dec 2026.
 
-**Status (17 Dec 2026, checkpoint 1):**
-- Built and tested by Claude (52 unit tests pass; checked in a headless browser,
-  offline): P1-01, P1-03, P1-04, P1-05, P1-06, P1-07, P1-08.
-- Code written and run end to end in a headless browser (a full Session A
-  offline, resumed mid-session), waiting for checkpoints 2 and 3 on the iPhone:
-  P1-09 to P1-20.
+**Status (19 Dec 2026, checkpoint 2):**
+- Checkpoint 1 approved by Rino on the iPhone (19 Dec 2026): P1-01, P1-03 to
+  P1-08 done.
+- Checkpoint 1 review fixed (19 Dec 2026): last-time values per environment,
+  household items as home items, smaller items.
+- Ready for checkpoint 2 on the iPhone (a full Session A offline): P1-09 to
+  P1-17. Built, unit-tested, and run end to end offline in a headless browser,
+  including a reload mid-session.
+- Built, waiting for checkpoint 3: P1-18 to P1-20.
 - Not started: P1-02 (Cloudflare Pages, steps at checkpoint 3), P1-21
   (acceptance), P1-22 (after acceptance).
-- Waiting for Rino's check on the iPhone: install, offline start, library
-  pictures, Delaware/Italy switch.
 
 | # | Item | Implements | Size | Acceptance check |
 |---|---|---|---|---|
