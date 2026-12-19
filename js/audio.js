@@ -11,21 +11,47 @@ let mode = 'voice';            // 'voice' | 'beep' | 'off'
 export function setMode(m) { mode = m; if (m !== 'voice') stopSpeaking(); }
 export function getMode() { return mode; }
 
+// iOS can leave the AudioContext 'interrupted' (or 'suspended') after the
+// ring/silent switch, a call or Siri, and never resume it by itself: beeps
+// then stop for good while speech still works (checkpoint 2 iPhone test).
+const AC = typeof window !== 'undefined' ? (window.AudioContext || window.webkitAudioContext) : null;
+
+function newContext() {
+  try { ctx?.close?.(); } catch {}
+  ctx = new AC();
+  ctx.onstatechange = () => { if (ctx.state !== 'running' && ctx.state !== 'closed') wake(); };
+}
+
+/** Without a tap: try to bring the context back (works once iOS ends the interruption). */
+export function wake() {
+  try {
+    if (!ctx || !AC) return;
+    if (ctx.state === 'closed') return;
+    if (ctx.state !== 'running' && document.visibilityState === 'visible') ctx.resume().catch(() => {});
+  } catch {}
+}
+
+/** From a tap: make sure sound can play. A context that is not running is replaced
+ *  (a new one made inside a tap starts running on iOS). */
 export function unlock() {
   try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch {}
   try {
-    ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
-    if (ctx.state === 'suspended') ctx.resume();
-    const o = ctx.createOscillator(), g = ctx.createGain(); g.gain.value = 0.0001;
-    o.connect(g).connect(ctx.destination); o.start(); o.stop(ctx.currentTime + 0.02);
+    if (AC) {
+      if (!ctx || ctx.state !== 'running') newContext();
+      if (ctx.state !== 'running') ctx.resume().catch(() => {});
+      const o = ctx.createOscillator(), g = ctx.createGain(); g.gain.value = 0.0001;
+      o.connect(g).connect(ctx.destination); o.start(); o.stop(ctx.currentTime + 0.02);
+    }
   } catch {}
   try {
     if ('speechSynthesis' in window) {
       pickVoice();
+      speechSynthesis.resume();
       const u = new SpeechSynthesisUtterance(' '); u.volume = 0; speechSynthesis.speak(u);
     }
   } catch {}
 }
+if (typeof document !== 'undefined') document.addEventListener('visibilitychange', wake);
 
 function pickVoice() {
   const vs = speechSynthesis.getVoices();
@@ -37,6 +63,7 @@ if (typeof window !== 'undefined' && 'speechSynthesis' in window) speechSynthesi
 
 export function beep(freq = 880, ms = 140, vol = 0.35) {
   if (mode === 'off' || !ctx) return;
+  wake();
   try {
     const o = ctx.createOscillator(), g = ctx.createGain();
     o.frequency.value = freq; o.type = 'sine';
@@ -61,6 +88,7 @@ export function say(text) {
   if (mode !== 'voice' || !('speechSynthesis' in window)) return;
   try {
     speechSynthesis.cancel();
+    speechSynthesis.resume();
     const u = new SpeechSynthesisUtterance(text);
     if (voice) u.voice = voice;
     u.rate = 1.05; u.volume = 1;
@@ -68,11 +96,18 @@ export function say(text) {
   } catch {}
 }
 
+/** A short sample of the current mode, played when the mode is switched. */
+export function sample(word) {
+  if (mode === 'voice') say(word);
+  else if (mode === 'beep') { beep(660, 120); setTimeout(() => beep(990, 160), 160); }
+}
+
 export function stopSpeaking() { try { speechSynthesis.cancel(); } catch {} }
 
 /** The end of a rest or hold: two beeps and a word, whatever the mode allows. */
 export function alarm(text = 'go') {
   if (mode === 'off') return;
+  wake();
   beep(880, 160); setTimeout(() => beep(1175, 260), 200);
   if (mode === 'voice') setTimeout(() => say(text), 480);
   try { navigator.vibrate?.([200, 100, 200]); } catch {}

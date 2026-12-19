@@ -71,7 +71,7 @@ export async function render(app, root) {
     h('p', {}, h('a', { href: '#/env' }, t('settings.environments'))),
 
     h('h2', {}, t('settings.sound')),
-    seg([['voice', t('cue.voice')], ['beep', t('cue.beep')], ['off', t('cue.off')]], mode, async v => { audio.setMode(v); await store.setSetting('cueMode', v); app.render(); }),
+    seg([['voice', t('cue.voice')], ['beep', t('cue.beep')], ['off', t('cue.off')]], mode, async v => { audio.setMode(v); audio.unlock(); audio.sample(t(`cue.${v}`)); await store.setSetting('cueMode', v); app.render(); }),
     h('p', {}, h('button', { onclick: () => { audio.unlock(); audio.alarm(t('cue.testPhrase')); } }, '🔊 ', t('settings.testSound'))),
     h('p', { class: 'small muted' }, t('settings.soundHelp')),
 

@@ -78,10 +78,11 @@ function topBar(app, st, label) {
     h('div', { class: 'session-top' },
       h('button', { class: 'icon-btn', 'aria-label': t('session.end'), onclick: () => endEarly(app, st) }, '✕'),
       h('span', { class: 'pos grow' }, label),
-      h('button', { class: 'icon-btn', 'aria-label': t('session.cueMode'), title: t(`cue.${mode}`), onclick: async () => {
+      h('button', { class: 'icon-btn mode-btn', 'aria-label': `${t('session.cueMode')}: ${t(`cue.${mode}`)}`, onclick: async () => {
         const next = { voice: 'beep', beep: 'off', off: 'voice' }[mode];
-        audio.setMode(next); await app.store.setSetting('cueMode', next); app.render();
-      } }, modeIcon),
+        audio.setMode(next); audio.unlock(); audio.sample(t(`cue.${next}`));
+        await app.store.setSetting('cueMode', next); app.render();
+      } }, h('span', { 'aria-hidden': 'true' }, modeIcon), h('span', { class: 'mode-name' }, t(`cue.${mode}`))),
       h('button', { class: 'icon-btn danger', 'aria-label': t('session.stop'), onclick: () => stopSheet(app, st) }, '⚠')),
     h('div', { class: 'progress', role: 'progressbar', 'aria-valuemin': 0, 'aria-valuemax': total, 'aria-valuenow': doneCount },
       h('div', { style: { width: `${Math.round((doneCount / Math.max(1, total)) * 100)}%` } })),
@@ -115,7 +116,7 @@ function warmupCard(app, root, st, step) {
     h('p', {}, h('button', { class: 'ghost', onclick: skipAll }, t('session.skipWarmup'))),
     dock(isTimed
       ? h('button', { class: 'primary big', onclick: () => holdTimer(app, { seconds: p.target.min, perSide: false, label: ex.name, onDone: markDone }) }, t('session.startTimer', { s: fmtSec(p.target.min) }))
-      : h('button', { class: 'primary big', onclick: e => { e.currentTarget.disabled = true; markDone(); } }, '✓ ', t('session.done'))));
+      : h('button', { class: 'primary big', onclick: e => { e.currentTarget.disabled = true; audio.unlock(); markDone(); } }, '✓ ', t('session.done'))));
 }
 function warmupTarget(tg) {
   if (tg.measure === 'seconds') return fmtSec(tg.min);
@@ -159,7 +160,7 @@ function setCard(app, root, st, step) {
   const unit = t(`measure.${tg.measure}`);
   const valueStep = STEP[tg.measure] || 1;
   const valEl = h('div', { class: 'num' }, String(pend.value));
-  const doneBtn = h('button', { class: 'primary big', onclick: e => { e.currentTarget.disabled = true; log(); } }, `✓ ${t('session.done')} · ${pend.value} ${unit}`);
+  const doneBtn = h('button', { class: 'primary big', onclick: e => { e.currentTarget.disabled = true; audio.unlock(); log(); } }, `✓ ${t('session.done')} · ${pend.value} ${unit}`);
   const setVal = v => {
     pend.value = Math.max(0, v);
     valEl.textContent = String(pend.value);
