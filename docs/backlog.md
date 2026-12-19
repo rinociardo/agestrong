@@ -21,17 +21,16 @@ as CSV matching the Workout log spreadsheet columns. Logging a set takes at most
 
 **Blocked by:** nothing; Q1–Q3 were answered on 17 Dec 2026.
 
-**Status (19 Dec 2026, checkpoint 2):**
-- Checkpoint 1 approved by Rino on the iPhone (19 Dec 2026): P1-01, P1-03 to
-  P1-08 done.
-- Checkpoint 1 review fixed (19 Dec 2026): last-time values per environment,
-  household items as home items, smaller items.
-- Ready for checkpoint 2 on the iPhone (a full Session A offline): P1-09 to
-  P1-17. Built, unit-tested, and run end to end offline in a headless browser,
-  including a reload mid-session.
-- Built, waiting for checkpoint 3: P1-18 to P1-20.
-- Not started: P1-02 (Cloudflare Pages, steps at checkpoint 3), P1-21
-  (acceptance), P1-22 (after acceptance).
+**Status (19 Dec 2026, checkpoint 3):**
+- Checkpoint 1 approved (19 Dec 2026): P1-01, P1-03 to P1-08 done.
+- Checkpoint 2 passed on the iPhone (19 Dec 2026), except the beeps after the
+  silent switch; fixed after the checkpoint 2 review: P1-09 to P1-17 done,
+  with the sound fix to confirm on the phone.
+- Ready for checkpoint 3 on the iPhone (Session B, export, re-import, print):
+  P1-18 to P1-20. Run end to end in a headless browser.
+- Not started: P1-02 (Cloudflare Pages: steps in the checkpoint 3 report),
+  P1-21 (acceptance), P1-23 (animated figures, before Phase 2), P1-22 (after
+  acceptance).
 
 | # | Item | Implements | Size | Acceptance check |
 |---|---|---|---|---|
@@ -56,6 +55,7 @@ as CSV matching the Workout log spreadsheet columns. Logging a set takes at most
 | P1-19 | **Restore from JSON, and wipe detection.** Import a JSON export (replaces this device's data after a confirmation); detect cleared storage and offer restore. | FR-17, Arch §8.1 | S | Export on the iPad, import on the iPhone: identical history. Clearing site data then reopening shows the restore message. |
 | P1-20 | **Profile and settings.** Profile (name, birth year, height, conditions switches defaulting on), units (lb for dumbbells and cords, kg for body weight and grip, switchable), sound, voice, wake-lock; first-run screen with the "add to home screen" explanation; install banner in a Safari tab. | NFR-10, NFR-1, Arch §4.5, §8.1 | S | Switching units changes every display without changing stored values; the banner shows in Safari and not in the installed app. |
 | P1-21 | **Acceptance run.** Rino trains Session A and Session B on the iPhone in the basement with Wi-Fi off; we compare the export with the paper log. | Phase 1 acceptance | S | All four acceptance criteria above met. Rino says "accepted". |
+| P1-23 | **Animated figures (Rino's request, 19 Dec 2026; after P1-21, before Phase 2).** Redraw all 25 poses on one shared skeleton, with the same joints in the start and end positions (14 poses don't match today: hip-hinge, fast-sit-to-stand, split-squat, one-arm-row, romanian-deadlift, farmers-carry, ball-dead-bug, side-plank-knees, goblet-box-squat, ball-hamstring-curl, pallof-press, bird-dog, modified-curl-up, heel-to-toe-walk). On the exercise card, animate start ↔ end when the exercise starts, timed to its tempo and in step with the rhythm cues. Respect "reduce motion"; keep the still start → end pair as the fallback. | FR-5, FR-20 | M | A test checks every pose's start and end have the same joints. On the iPhone, each card's figure moves in time with "down, 2, 3, up". With Reduce Motion on, the still pair shows. |
 | P1-22 | **Import the Workout log history (after acceptance).** One-time import of the spreadsheet CSV into sessions, set logs and results, matching exercises by name, with a preview and a report of unmatched rows. | FR-16 | M | Every row imported or listed as unmatched; totals per exercise match the spreadsheet. Tested on a synthetic CSV; the real one stays in `private/`. |
 
 ---

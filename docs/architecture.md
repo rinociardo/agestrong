@@ -642,6 +642,15 @@ changed on request.
 - **Logging:** "Done" logs a set in one tap. On the rating card, tapping a
   difficulty saves the result; pain (default "no pain") and the note are optional.
   Hold timers log automatically when they end. The rhythm player is optional.
+- **Summary "last time":** the newest earlier session in the same environment,
+  by the same engine rule as the pre-fill (`previousSets`), so the plan and the
+  summary never disagree (19 Dec 2026).
+- **Sound on iOS:** a tap replaces an audio context that is not running (iOS
+  leaves it "interrupted" after the ring/silent switch); without a tap the app
+  tries to resume it. The cue button shows the mode's name and plays a sample
+  when switched (19 Dec 2026).
+- **Printed sheet:** one A4 or Letter page. A finished session's sheet shows the
+  load used and the difficulty, not the plan.
 - **CSV export:** one row per exercise per session. "Load (lb)" is the weight of
   one dumbbell or cord. "Band / cord / variant" holds pair/single, the band or
   cord name, "Bodyweight", or "instead of …". Sets beyond the third, the unit
