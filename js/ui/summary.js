@@ -4,7 +4,7 @@
 import { h, mount } from '../dom.js';
 import { t } from '../i18n.js';
 import { rows as compareRows } from '../engine/compare.js';
-import { nextSessionType } from '../engine/session.js';
+import { nextSessionType, previousSets } from '../engine/session.js';
 import { loadRank } from '../units.js';
 import { loadText, fmtDate, fmtTime } from './format.js';
 import { saveBackup } from './settings.js';
@@ -16,20 +16,13 @@ export async function render(app, root, params) {
   const logs = (await store.setLogsFor(s.id)).sort((a, b) => (a.at < b.at ? -1 : 1));
   const results = await store.resultsFor(s.id);
   const allSessions = await store.sessions();
-  const earlier = new Map(allSessions.filter(x => x.startedAt < s.startedAt).map(x => [x.id, x]));
-  const allLogs = (await store.setLogs()).filter(l => earlier.has(l.sessionId));
+  const allLogs = await store.setLogs();
 
   // today's sets per exercise, in the order done
   const today = new Map();
   for (const l of logs) { if (!today.has(l.exerciseId)) today.set(l.exerciseId, []); today.get(l.exerciseId).push(l); }
-  // the newest earlier session with sets for each exercise
-  const prev = new Map();
-  for (const exId of today.keys()) {
-    const cand = allLogs.filter(l => l.exerciseId === exId);
-    if (!cand.length) continue;
-    const newest = cand.reduce((a, b) => (earlier.get(a.sessionId).startedAt > earlier.get(b.sessionId).startedAt ? a : b)).sessionId;
-    prev.set(exId, cand.filter(l => l.sessionId === newest).sort((a, b) => a.setNo - b.setNo));
-  }
+  // last time = the newest earlier session in the same environment (engine rule)
+  const prev = previousSets(s, allSessions, allLogs);
   const cmp = compareRows(today, prev, l => loadRank(l, store.equipmentById));
 
   const sessionName = t(`session.name.${s.sessionType}`);

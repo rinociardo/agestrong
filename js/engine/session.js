@@ -67,13 +67,30 @@ export function lastByExercise(setLogs, sessionsById, { excludeSessionId = null,
     if (envId !== null && s.environmentId !== envId) continue;
     const key = `${l.exerciseId}|${l.sessionId}`;
     if (!bySession.has(key)) bySession.set(key, { exerciseId: l.exerciseId, sessionId: l.sessionId, startedAt: s.startedAt, sets: new Map() });
-    bySession.get(key).sets.set(l.setNo, { value: l.value, load: l.load });
+    bySession.get(key).sets.set(l.setNo, { setNo: l.setNo, value: l.value, load: l.load, measure: l.measure });
   }
   const out = new Map();
   for (const e of bySession.values()) {
     const cur = out.get(e.exerciseId);
     if (!cur || e.startedAt > cur.startedAt) out.set(e.exerciseId, e);
   }
+  return out;
+}
+
+/**
+ * The sets to compare a session with, for the summary (FR-8): for each
+ * exercise, the newest EARLIER session in the SAME environment that has sets
+ * for it. Same rule as the pre-fill, so plan and summary never disagree
+ * (checkpoint 2 review, items 1 and 2: deleted sessions never count).
+ * → Map exerciseId → [{setNo, value, load, measure}] sorted by setNo
+ */
+export function previousSets(session, sessions, setLogs) {
+  const earlier = new Map(sessions
+    .filter(x => !x.deleted && x.id !== session.id && x.startedAt < session.startedAt)
+    .map(x => [x.id, x]));
+  const last = lastByExercise(setLogs, earlier, { envId: session.environmentId ?? null, excludeSessionId: session.id });
+  const out = new Map();
+  for (const [exId, e] of last) out.set(exId, [...e.sets.values()].sort((a, b) => a.setNo - b.setNo));
   return out;
 }
 
