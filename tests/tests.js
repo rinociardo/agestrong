@@ -196,7 +196,7 @@ export async function summary(loadJson, extra = []) {
   });
 
   // ------------------------------------------------------------ session choice
-  const S = (id, type, date, status = 'completed') => ({ id, sessionType: type, localDate: date, startedAt: `${date}T10:00:00Z`, status, deleted: false });
+  const S = (id, type, date, status = 'completed', environmentId = 'env.delaware') => ({ id, sessionType: type, localDate: date, startedAt: `${date}T10:00:00Z`, status, environmentId, deleted: false });
   await check('first session is A', () => eq(nextSessionType([], {}, t).type, 'A'));
   await check('A and B alternate; a missed day changes nothing', () => {
     eq(nextSessionType([S('1', 'A', '2030-01-07')], {}, t).type, 'B');
@@ -224,6 +224,23 @@ export async function summary(loadJson, extra = []) {
     eq(p.target.value, 10); eq(p.load.equipmentId, 'eq.db-30'); eq(p.reason.ruleId, 'plan.lastTime');
     const q = planFor('A', 'env.delaware').items.find(x => x.exerciseId === 'ex.split-squat');
     eq(q.target.value, 8); eq(q.reason.ruleId, 'plan.fromPlan');
+  });
+  await check('Italy then Delaware: Delaware loads come from the last Delaware session or the plan', () => {
+    const del = S('d', 'A', '2030-01-05', 'completed', 'env.delaware');
+    const ita = S('i', 'A', '2030-01-09', 'completed', 'env.italy');
+    const ssLog = (sessionId, value, equipmentId) => ({ sessionId, exerciseId: 'ex.split-squat', setNo: 1, value, load: { equipmentId } });
+    // only an Italy session so far: Delaware uses the plan
+    let p = planFor('A', 'env.delaware', { setLogs: [ssLog('i', 14, null)], sessionsById: new Map([['i', ita]]) }).items.find(x => x.exerciseId === 'ex.split-squat');
+    eq(p.load.equipmentId, 'eq.db-15', 'plan load'); eq(p.target.value, 8, 'plan value'); eq(p.reason.ruleId, 'plan.fromPlan');
+    // an older Delaware session and a newer Italy one: Delaware uses the Delaware one
+    const both = { setLogs: [ssLog('d', 10, 'eq.db-30'), ssLog('i', 14, null)], sessionsById: new Map([['d', del], ['i', ita]]) };
+    p = planFor('A', 'env.delaware', both).items.find(x => x.exerciseId === 'ex.split-squat');
+    eq(p.load.equipmentId, 'eq.db-30', 'Delaware load'); eq(p.target.value, 10, 'Delaware value'); eq(p.reason.ruleId, 'plan.lastTime');
+    // the reverse: Italy takes its own last values, never Delaware's
+    const q = planFor('A', 'env.italy', both).items.find(x => x.plannedId === 'ex.split-squat');
+    eq(q.target.value, 14, 'Italy value'); eq(q.bodyweight, true);
+    const r = planFor('A', 'env.italy', { setLogs: [ssLog('d', 10, 'eq.db-30')], sessionsById: new Map([['d', del]]) }).items.find(x => x.plannedId === 'ex.split-squat');
+    eq(r.target.value, 8, 'Italy ignores Delaware reps');
   });
   await check('lastByExercise picks the newest session', () => {
     const ss = new Map([['1', S('1', 'A', '2030-01-07')], ['2', S('2', 'A', '2030-01-11')]]);

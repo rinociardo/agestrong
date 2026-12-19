@@ -53,15 +53,18 @@ export function backToBack(sessions, localDate, setCountBySession) {
 /**
  * The last values logged for each exercise, per set number, from the newest
  * session that has sets for it.  setLogs: all (non-deleted) set logs;
- * sessionsById: to order by start time.
+ * sessionsById: to order by start time.  envId: only sessions in that
+ * environment count, so a bodyweight day in one place never sets the loads
+ * in another (checkpoint 1 review, item 1).
  * → Map exerciseId → { sessionId, sets: Map setNo → {value, load} }
  */
-export function lastByExercise(setLogs, sessionsById, excludeSessionId = null) {
+export function lastByExercise(setLogs, sessionsById, { excludeSessionId = null, envId = null } = {}) {
   const bySession = new Map();
   for (const l of setLogs) {
     if (l.deleted || l.sessionId === excludeSessionId) continue;
     const s = sessionsById.get(l.sessionId);
     if (!s || s.deleted) continue;
+    if (envId !== null && s.environmentId !== envId) continue;
     const key = `${l.exerciseId}|${l.sessionId}`;
     if (!bySession.has(key)) bySession.set(key, { exerciseId: l.exerciseId, sessionId: l.sessionId, startedAt: s.startedAt, sets: new Map() });
     bySession.get(key).sets.set(l.setNo, { value: l.value, load: l.load });
@@ -80,13 +83,12 @@ function prefill(ex, fitted, last) {
   const firstPrev = prev ? prev.sets.get(1) || [...prev.sets.values()][0] : null;
   const value = firstPrev ? firstPrev.value : tg.min;
   let load = fitted.load;
-  let fromLast = false;
   if (firstPrev && fitted.load && !fitted.bodyweight) {
     // keep last time's load if that item still exists here (or was bodyweight)
     const prevId = firstPrev.load?.equipmentId ?? null;
-    if (prevId === null || fitted.availableIds?.has(prevId)) { load = { ...fitted.load, equipmentId: prevId }; fromLast = true; }
+    if (prevId === null || fitted.availableIds?.has(prevId)) load = { ...fitted.load, equipmentId: prevId };
   }
-  return { value, load, fromLast: !!firstPrev, loadFromLast: fromLast };
+  return { value, load, fromLast: !!firstPrev };
 }
 
 /**
@@ -100,7 +102,7 @@ export function buildPlan({ type, templates, library, envId, equipment, homeItem
   if (!tpl) throw new Error(`no template ${type}`);
   const ctx = context({ envId, equipment, homeItems, library, profile, t });
   const idsHere = new Set(equipment.filter(e => e.environmentId === envId && e.available !== false).map(e => e.id));
-  const last = lastByExercise(setLogs, sessionsById);
+  const last = lastByExercise(setLogs, sessionsById, { envId });
 
   const plan1 = (exId, block, blockIndex, blockLabel, restSec) => {
     const ex = library.get(exId);
