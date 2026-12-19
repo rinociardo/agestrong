@@ -57,7 +57,7 @@ export async function render(app, root) {
       equipment: store.equipment, homeItems: store.homeItems, profile: store.profile,
       setLogs: await store.setLogs(), sessionsById, t,
     });
-    parts.push(h('h2', {}, plan.name), h('p', { class: 'reason' }, next.reason.text));
+    parts.push(h('h2', {}, plan.name), h('p', { class: 'reason' }, next.reason.params?.lastDate ? t(next.reason.textKey, { ...next.reason.params, lastDate: fmtDate(next.reason.params.lastDate) }) : next.reason.text));
     if (backToBack(sessions, today, setCount)) parts.push(h('div', { class: 'notice' }, t('today.backToBack')));
     parts.push(h('p', { class: 'muted' }, t('today.warmupLine', { n: plan.warmup.length, min: store.templates.warmup.minutes })));
     parts.push(planList(app, plan));

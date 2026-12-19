@@ -26,11 +26,11 @@ export function loadLabel(load, equipmentById, { unit = 'lb', count = 1, t = k =
   return e.name;
 }
 
-/** Numeric pounds of a load (one dumbbell), or null — the CSV "Load (lb)" column. */
+/** Numeric pounds of a load (one dumbbell or one cord), or null — the CSV "Load (lb)" column. */
 export function loadLb(load, equipmentById) {
   if (!load || !load.equipmentId) return null;
   const e = equipmentById.get(load.equipmentId);
-  return e && e.kind === 'dumbbell' && e.resistance?.lb != null ? e.resistance.lb : null;
+  return e && (e.kind === 'dumbbell' || e.kind === 'cord') && e.resistance?.lb != null ? e.resistance.lb : null;
 }
 
 /** Rank for comparing loads: bodyweight 0, then by kind order. */

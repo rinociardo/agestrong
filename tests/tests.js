@@ -9,7 +9,7 @@ import { openRecords } from '../js/data/records.js';
 import { checkFile, checkRefs, overlay, loadSeed } from '../js/data/seed.js';
 import { isAllowed, check as safetyCheck, cardNotes } from '../js/engine/safety.js';
 import { context, fitExercise, loadChoices } from '../js/engine/fit.js';
-import { nextSessionType, todayStatus, buildPlan, steps, cursor, lastByExercise, countsAsDone, backToBack } from '../js/engine/session.js';
+import { nextSessionType, todayStatus, buildPlan, steps, cursor, lastByExercise, countsAsDone, backToBack, previousSets } from '../js/engine/session.js';
 import { cues, holdCues, label as tempoLabel } from '../js/engine/tempo.js';
 import { rows as compareRows } from '../js/engine/compare.js';
 import { exportAll, logRows, toCsv, CSV_HEADER, csvCell } from '../js/data/export.js';
@@ -242,6 +242,21 @@ export async function summary(loadJson, extra = []) {
     const r = planFor('A', 'env.italy', { setLogs: [ssLog('d', 10, 'eq.db-30')], sessionsById: new Map([['d', del]]) }).items.find(x => x.plannedId === 'ex.split-squat');
     eq(r.target.value, 8, 'Italy ignores Delaware reps');
   });
+  await check('summary "last time": same environment only, earlier only, deleted sessions skipped', () => {
+    const d1 = S('d1', 'A', '2030-01-05', 'completed', 'env.delaware');
+    const it = S('it', 'A', '2030-01-09', 'completed', 'env.italy');
+    const gone = { ...S('gone', 'A', '2030-01-10', 'completed', 'env.delaware'), deleted: true };
+    const d2 = S('d2', 'A', '2030-01-13', 'completed', 'env.delaware');
+    const later = S('d3', 'A', '2030-01-20', 'completed', 'env.delaware');
+    const L = (sessionId, setNo, value, equipmentId) => ({ sessionId, exerciseId: 'ex.split-squat', setNo, value, measure: 'reps', load: { equipmentId } });
+    const logs = [L('d1', 2, 9, 'eq.db-15'), L('d1', 1, 8, 'eq.db-15'), L('it', 1, 14, null), L('gone', 1, 99, 'eq.db-30'), L('d3', 1, 50, 'eq.db-30'), L('d2', 1, 10, 'eq.db-15')];
+    const all = [d1, it, gone, d2, later];
+    const p = previousSets(d2, all, logs).get('ex.split-squat');
+    deq(p.map(x => [x.setNo, x.value, x.load.equipmentId]), [[1, 8, 'eq.db-15'], [2, 9, 'eq.db-15']], 'Delaware compares with the earlier Delaware session');
+    eq(p[0].measure, 'reps');
+    eq(previousSets(it, all, logs).has('ex.split-squat'), false, 'first Italy session: nothing to compare, so "new"');
+    eq(previousSets(d1, all, logs).size, 0, 'first Delaware session: "new"');
+  });
   await check('lastByExercise picks the newest session', () => {
     const ss = new Map([['1', S('1', 'A', '2030-01-07')], ['2', S('2', 'A', '2030-01-11')]]);
     const m = lastByExercise([
@@ -303,6 +318,8 @@ export async function summary(loadJson, extra = []) {
     eq(loadLabel({ equipmentId: null }, equipmentById, { t }), 'Bodyweight');
     eq(weight(30, 'kg'), '13.6 kg');
     eq(loadLb({ equipmentId: 'eq.db-15' }, equipmentById), 15);
+    eq(loadLb({ equipmentId: 'eq.cord-20' }, equipmentById), 20, 'cords count in Load (lb)');
+    eq(loadLb({ equipmentId: 'eq.band-strong' }, equipmentById), null, 'bands have no lb');
   });
 
   // ------------------------------------------------------------ export and import

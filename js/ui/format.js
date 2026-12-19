@@ -38,7 +38,7 @@ export function figurePair(app, ex, { hideLoad = false, captions = true } = {}) 
     h('figure', {}, svg(renderFig(pose.end, { hideLoad: hide, title: pose.endCaption || t('fig.end') })), captions && h('figcaption', {}, pose.endCaption || '')));
 }
 
-/** Small start picture for lists. */
+/** Small picture for lists: the end pose, which shows the movement best. */
 export function thumb(app, ex, { hideLoad = false } = {}) {
   const pose = poseFor(ex, app.store.poses);
   return h('span', { class: 'thumb' }, pose ? svg(renderFig(pose.end, { hideLoad: hideLoad || !!ex.pictures.hideLoad })) : null);

@@ -11,7 +11,7 @@ import { targetText, loadText, fmtDate } from './format.js';
 export async function render(app, root, params) {
   const { store } = app;
   const key = params[0] || 'A';
-  let title, date, envId, items, warmup, logs = [];
+  let title, date, envId, items, warmup, logs = [], results = [];
   if (key === 'A' || key === 'B') {
     envId = await store.currentEnvironmentId();
     const sessions = await store.sessions();
@@ -24,10 +24,14 @@ export async function render(app, root, params) {
     title = t(`session.name.${s.sessionType}`); date = fmtDate(s.localDate, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
     envId = s.environmentId; items = s.planned; warmup = s.warmup || [];
     logs = await store.setLogsFor(s.id);
+    results = await store.resultsFor(s.id);
   }
   const env = store.environment(envId);
   const pics = ex => { const p = poseFor(ex, store.poses); return p ? h('div', { class: 'thumbs' }, svg(renderFig(p.start, { hideLoad: !!ex.pictures.hideLoad })), svg(renderFig(p.end, { hideLoad: !!ex.pictures.hideLoad }))) : null; };
   const maxSets = Math.max(3, ...items.map(p => p.target.sets));
+  // a finished session shows what was logged: the load used and the difficulty
+  const usedLoad = p => { const l = logs.find(x => x.planIndex === items.indexOf(p)); return l ? (l.load?.none ? null : l.load) : p.load; };
+  const difficulty = p => { const r = results.find(x => x.planIndex === items.indexOf(p)); return r?.difficulty != null ? String(r.difficulty) : ''; };
   const cell = (p, n) => {
     if (n > p.target.sets) return h('td', { class: 'fill', style: { background: '#eee' } });
     const l = logs.find(x => x.planIndex === items.indexOf(p) && x.setNo === n);
@@ -44,16 +48,16 @@ export async function render(app, root, params) {
       h('p', {}, h('strong', {}, t('session.warmup')), ': ', warmup.map(w => store.library.get(w.exerciseId)?.name).join(' · ')),
       h('table', {},
         h('thead', {}, h('tr', {},
-          h('th', {}, t('print.block')), h('th', {}, t('print.exercise')), h('th', {}), h('th', {}, t('print.target')), h('th', {}, t('print.load')),
+          h('th', { class: 'c-ex' }, t('print.exercise')), h('th', { class: 'c-pic' }), h('th', { class: 'c-target' }, t('print.target')), h('th', { class: 'c-load' }, t('print.load')),
           ...Array.from({ length: maxSets }, (_, i) => h('th', { class: 'fill' }, t('print.set', { n: i + 1 }))),
-          h('th', { class: 'fill' }, t('print.difficulty')), h('th', {}, t('print.keyPoints')))),
+          h('th', { class: 'fill' }, t('print.difficulty')), h('th', { class: 'c-cues' }, t('print.keyPoints')))),
         h('tbody', {}, items.map(p => {
           const ex = store.library.get(p.exerciseId);
           return h('tr', {},
-            h('td', {}, p.blockLabel), h('td', {}, h('strong', {}, ex.name)), h('td', {}, pics(ex)),
-            h('td', {}, targetText(p.target)), h('td', {}, p.load ? loadText(app, p.load, ex) : '—'),
+            h('td', {}, h('div', { class: 'block-label' }, p.blockLabel), h('strong', {}, ex.name)), h('td', {}, pics(ex)),
+            h('td', {}, targetText(p.target)), h('td', {}, (() => { const l = usedLoad(p); return l ? loadText(app, l, ex) : '—'; })()),
             ...Array.from({ length: maxSets }, (_, i) => cell(p, i + 1)),
-            h('td', { class: 'fill' }), h('td', { class: 'small' }, ex.cues.slice(0, 2).join('. ')));
+            h('td', { class: 'fill' }, difficulty(p)), h('td', { class: 'small' }, ex.cues.slice(0, 2).join('. ')));
         }))),
       h('p', { class: 'small' }, t('print.footer'))));
 }

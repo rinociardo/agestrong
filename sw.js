@@ -9,7 +9,7 @@
 // Bump CACHE on every release that changes any file below. A check in tests/run.js
 // fails if a shipped file is missing from SHELL.
 
-const CACHE = 'agestrong-v2';
+const CACHE = 'agestrong-v3';
 
 const SHELL = [
   './',
