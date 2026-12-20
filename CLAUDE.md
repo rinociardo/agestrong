@@ -33,9 +33,10 @@ Full requirements are in `docs/requirements.md`. **That file is local only
 **Phase 1: in progress (started 17 Dec 2026).** Three checkpoints on the iPhone,
 each approved by Rino before pushing: (1) app shell, library and environments;
 (2) a full Session A offline; (3) Session B, export, import, print, then the
-Cloudflare steps. Status per item in `docs/backlog.md`. Until Cloudflare,
-the phone test runs over `tailscale serve` (HTTPS on the tailnet); data there is
-throwaway. Phase 1 defaults: `docs/architecture.md` §10.
+Cloudflare steps. Status per item in `docs/backlog.md`. All three checkpoints
+passed (checkpoint 3 on 20 Dec 2026), and the app is live at
+`https://agestrong.rinociardo.com` (20 Dec 2026). The Tailscale copy's data was
+throwaway; the P1-21 acceptance run uses the new address. Phase 1 defaults: `docs/architecture.md` §10.
 
 Decisions of 17 Dec 2026: hosting on Cloudflare at
 `agestrong.rinociardo.com` from day one (20 Dec 2026: as a Worker serving static

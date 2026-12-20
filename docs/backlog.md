@@ -21,21 +21,22 @@ as CSV matching the Workout log spreadsheet columns. Logging a set takes at most
 
 **Blocked by:** nothing; Q1–Q3 were answered on 17 Dec 2026.
 
-**Status (19 Dec 2026, checkpoint 3):**
+**Status (20 Dec 2026, after checkpoint 3):**
 - Checkpoint 1 approved (19 Dec 2026): P1-01, P1-03 to P1-08 done.
-- Checkpoint 2 passed on the iPhone (19 Dec 2026), except the beeps after the
-  silent switch; fixed after the checkpoint 2 review: P1-09 to P1-17 done,
-  with the sound fix to confirm on the phone.
-- Ready for checkpoint 3 on the iPhone (Session B, export, re-import, print):
-  P1-18 to P1-20. Run end to end in a headless browser.
-- Not started: P1-02 (Cloudflare: now a Worker with static assets, `wrangler.jsonc` added 20 Dec 2026),
-  P1-21 (acceptance), P1-23 (animated figures, before Phase 2), P1-22 (after
-  acceptance).
+- Checkpoint 2 passed on the iPhone (19 Dec 2026): P1-09 to P1-17 done. The
+  sound fix after the silent switch was confirmed in the checkpoint 3 test.
+- Checkpoint 3 passed on the iPhone (20 Dec 2026): P1-18 to P1-20 done.
+- P1-02 done (20 Dec 2026): a Cloudflare Worker with static assets
+  (`wrangler.jsonc`, `.assetsignore`) at `https://agestrong.rinociardo.com`.
+  Checked with curl: app files 200, repo-only files 404.
+- Installed on the iPhone from the new address and `tailscale serve` stopped
+  (20 Dec 2026). Next: P1-21 (acceptance on the new address, Rino), P1-23 (animated figures, before Phase 2),
+  P1-22 (after acceptance).
 
 | # | Item | Implements | Size | Acceptance check |
 |---|---|---|---|---|
 | P1-01 | **App shell and PWA.** `index.html`, `styles.css` (large text, high contrast, 48 px targets, portrait), manifest, icons, cache-first `sw.js` with an "update ready" banner, `package.json` scripts, README. | NFR-1, NFR-2, NFR-9 | M | Installs to the iPad and iPhone home screen. With Wi-Fi off, it opens to Today in under 2 s. Banner appears after a new deploy, never during a session. |
-| P1-02 | **Hosting at the final address.** Cloudflare Worker (static assets) on `rinociardo/agestrong`, custom domain `agestrong.rinociardo.com` (decided, Q1). Setup steps in the README. | NFR-5 | S | The URL serves the app over HTTPS; a push to `main` publishes within minutes. |
+| P1-02 | **Hosting at the final address.** Cloudflare Worker (static assets) on `rinociardo/agestrong`, custom domain `agestrong.rinociardo.com` (decided, Q1). Set up 20 Dec 2026 (`wrangler.jsonc`). | NFR-5 | S | The URL serves the app over HTTPS; a push to `main` publishes within minutes. |
 | P1-03 | **Strings file.** `i18n/en.json` and a `t(key, params)` helper; no UI text in code. | FR-18 | S | A test fails if a UI module contains a literal user-facing string; every key used exists in `en.json`. |
 | P1-04 | **Schemas and validator.** JSON Schemas for exercises, sessions, environments, equipment and records; the subset checker `validate.js`; boot-time validation with "last valid copy" fallback and an error line. | NFR-7 | M | Unit tests: valid files pass, each broken sample fails with a readable message. A deliberately broken `exercises.json` still lets the app open with the cached copy. |
 | P1-05 | **Storage layer.** IndexedDB wrapper, `records.js` (id, createdAt, HLC `updatedAt`, `deleted`, `deviceId`, `profileId`, `v`), indexes, `navigator.storage.persist()`. | NFR-2, NFR-3, NFR-4 (prep) | M | Unit tests: every write sets all sync fields; HLC stamps strictly increase even with the clock set back; delete = tombstone. Data survives closing the app and restarting the iPhone. Settings shows the persistence status. |
