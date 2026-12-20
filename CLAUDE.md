@@ -33,12 +33,14 @@ Full requirements are in `docs/requirements.md`. **That file is local only
 **Phase 1: in progress (started 17 Dec 2026).** Three checkpoints on the iPhone,
 each approved by Rino before pushing: (1) app shell, library and environments;
 (2) a full Session A offline; (3) Session B, export, import, print, then the
-Cloudflare Pages steps. Status per item in `docs/backlog.md`. Until Cloudflare,
+Cloudflare steps. Status per item in `docs/backlog.md`. Until Cloudflare,
 the phone test runs over `tailscale serve` (HTTPS on the tailnet); data there is
 throwaway. Phase 1 defaults: `docs/architecture.md` §10.
 
-Decisions of 17 Dec 2026: hosting on Cloudflare Pages at
-`agestrong.rinociardo.com` from day one; personal data local only, generic
+Decisions of 17 Dec 2026: hosting on Cloudflare at
+`agestrong.rinociardo.com` from day one (20 Dec 2026: as a Worker serving static
+assets, `wrangler.jsonc` + `.assetsignore`, because Cloudflare's GitHub flow now
+creates Workers, not Pages); personal data local only, generic
 safety names in public files; stick figures drawn here as SVG; Apple speech
 recognition acceptable; no encryption before upload; no pain or body data in
 the weekly email.

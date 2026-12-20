@@ -1,0 +1,12 @@
+// Cloudflare Worker that serves AgeStrong as static files (no build step, no Worker code).
+// Cloudflare builds from GitHub on every push to main and runs `npx wrangler deploy`.
+// What is NOT published is listed in .assetsignore.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "agestrong",
+  "compatibility_date": "2026-12-20",
+  "assets": {
+    // The repo root holds index.html.
+    "directory": "."
+  }
+}

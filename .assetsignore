@@ -1,0 +1,44 @@
+# Files that Cloudflare must NOT publish (same syntax as .gitignore).
+# Published: index.html, styles.css, sw.js, manifest.webmanifest,
+# icons/, i18n/, data/, schemas/ (fetched at runtime), js/, figures/.
+
+# Repo and tooling
+.git
+.gitignore
+.assetsignore
+wrangler.jsonc
+package.json
+package-lock.json
+node_modules/
+.wrangler/
+.claude/
+.vscode/
+.idea/
+.DS_Store
+
+# Non-app folders and files
+tests/
+tools/
+docs/
+private/
+worker/
+README.md
+CLAUDE.md
+
+# Never publish data or secrets, even if one is left in the folder by mistake
+*.csv
+*.xlsx
+*.ods
+*.pdf
+*.docx
+*.log
+*.export.json
+agestrong-*.json
+exports/
+backups/
+.env
+.env.*
+.dev.vars
+.dev.vars.*
+*.pem
+*.key

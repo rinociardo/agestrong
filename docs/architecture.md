@@ -62,9 +62,14 @@ PWA limits).
 - **Dev tools:** Node 24 (already on the desktop) only to run tests. Python for
   the local server. `wrangler` for the Worker in Phase 4 (installed on the laptop
   today; needs installing on the desktop then).
-- **Hosting:** static files. Cloudflare Pages connected to `rinociardo/agestrong`
-  (every push to `main` publishes, no build), at `agestrong.rinociardo.com`
-  (decided 17 Dec 2026, Q1). Phase 4 adds a Worker and a D1 database on the same Cloudflare account.
+- **Hosting:** static files. A Cloudflare Worker with static assets, connected to
+  `rinociardo/agestrong` (every push to `main` runs `npx wrangler deploy`, no build),
+  at `agestrong.rinociardo.com` (decided 17 Dec 2026, Q1). 20 Dec 2026: a Worker and
+  not Pages, because Cloudflare's "connect to GitHub" now creates Workers.
+  `wrangler.jsonc` serves the repo root (`assets.directory = "."`, no Worker code);
+  `.assetsignore` keeps `.git`, `tests/`, `tools/`, `docs/`, `private/`, the
+  Markdown files, config files and any stray data files out of the upload. Like
+  Pages, `/index.html` redirects to `/`. Phase 4 adds a Worker and a D1 database on the same Cloudflare account.
 
 ---
 
